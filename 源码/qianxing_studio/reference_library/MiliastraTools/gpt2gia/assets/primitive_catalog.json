@@ -1,0 +1,117 @@
+{
+  "catalog_version": "2.3.0",
+  "origin_contract": "geometric_center",
+  "preview_only_axis_note": "Local axes describe the archive viewer only and are not an external GIA template calibration.",
+  "primitives": [
+    {
+      "template_id": 10009001,
+      "name_zh": "长方体",
+      "name_en": "cuboid",
+      "preview_geometry": "box",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009002,
+      "name_zh": "球体",
+      "name_en": "sphere",
+      "preview_geometry": "sphere",
+      "local_main_axis": "radial",
+      "solid": true
+    },
+    {
+      "template_id": 10009003,
+      "name_zh": "平面",
+      "name_en": "plane",
+      "preview_geometry": "plane",
+      "local_main_axis": "+Y normal",
+      "solid": false
+    },
+    {
+      "template_id": 10009004,
+      "name_zh": "三棱柱",
+      "name_en": "triangular_prism",
+      "preview_geometry": "prism_3",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009005,
+      "name_zh": "五棱柱",
+      "name_en": "pentagonal_prism",
+      "preview_geometry": "prism_5",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009006,
+      "name_zh": "三棱锥",
+      "name_en": "triangular_pyramid",
+      "preview_geometry": "pyramid_3",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009007,
+      "name_zh": "五棱锥",
+      "name_en": "pentagonal_pyramid",
+      "preview_geometry": "pyramid_5",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009008,
+      "name_zh": "圆柱",
+      "name_en": "cylinder",
+      "preview_geometry": "cylinder",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009009,
+      "name_zh": "圆锥",
+      "name_en": "cone",
+      "preview_geometry": "cone",
+      "local_main_axis": "+Y",
+      "solid": true
+    },
+    {
+      "template_id": 10009010,
+      "name_zh": "线框长方体",
+      "name_en": "wire_cuboid",
+      "preview_geometry": "wire_box",
+      "local_main_axis": "+Y",
+      "solid": false,
+      "wireframe_semantics": {
+        "scale_effect": "frame_dimensions_only",
+        "thickness_scales_with_object": false,
+        "thickness_value": null,
+        "thickness_status": "unmeasured",
+        "flattening_scale": "positive_nonzero",
+        "selection": "prefer_single_native_frame_when_suitable",
+        "preview_mode": "uncalibrated_screen_space_stroke"
+      },
+      "flattening_recipe": "rectangle_frame",
+      "preview_stroke_width_px": 2.2
+    },
+    {
+      "template_id": 10009011,
+      "name_zh": "线框圆柱",
+      "name_en": "wire_cylinder",
+      "preview_geometry": "wire_cylinder",
+      "local_main_axis": "+Y",
+      "solid": false,
+      "wireframe_semantics": {
+        "scale_effect": "frame_dimensions_only",
+        "thickness_scales_with_object": false,
+        "thickness_value": null,
+        "thickness_status": "unmeasured",
+        "flattening_scale": "positive_nonzero",
+        "selection": "prefer_single_native_frame_when_suitable",
+        "preview_mode": "uncalibrated_screen_space_stroke"
+      },
+      "flattening_recipe": "circle_or_ellipse_ring",
+      "preview_stroke_width_px": 2.2
+    }
+  ]
+}

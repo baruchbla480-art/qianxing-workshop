@@ -1,0 +1,518 @@
+{
+  "schema_version": "2.2.0",
+  "components": [
+    {
+      "id": "hull_core_001",
+      "group_id": "hull",
+      "template_id": 10009002,
+      "position": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.6,
+        1.05,
+        1.25
+      ],
+      "color": "#5F7EA8",
+      "parent_id": null,
+      "tags": [
+        "primary"
+      ],
+      "evidence_ids": [
+        "nose_tip",
+        "tail_center"
+      ]
+    },
+    {
+      "id": "hull_nose_001",
+      "group_id": "hull",
+      "template_id": 10009009,
+      "position": [
+        1.85,
+        1.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        1.05,
+        1.15,
+        1.05
+      ],
+      "color": "#7798C3",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "silhouette"
+      ],
+      "evidence_ids": [
+        "nose_tip"
+      ]
+    },
+    {
+      "id": "hull_tail_001",
+      "group_id": "hull",
+      "template_id": 10009005,
+      "position": [
+        -1.55,
+        1.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        1.05,
+        1.15,
+        1.0
+      ],
+      "color": "#4D6B93",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "structure"
+      ],
+      "evidence_ids": [
+        "tail_center"
+      ]
+    },
+    {
+      "id": "cockpit_glass_001",
+      "group_id": "cockpit",
+      "template_id": 10009002,
+      "position": [
+        0.55,
+        1.93,
+        -0.08
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.35,
+        0.56,
+        0.86
+      ],
+      "color": "#8ED6E8",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "focus"
+      ]
+    },
+    {
+      "id": "wing_left_main_001",
+      "group_id": "wings",
+      "template_id": 10009004,
+      "position": [
+        -0.1,
+        1.42,
+        -1.05
+      ],
+      "rotation": [
+        -90.0,
+        -90.0,
+        0.0
+      ],
+      "scale": [
+        1.9,
+        1.45,
+        0.08
+      ],
+      "color": "#647FA4",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "silhouette"
+      ],
+      "evidence_ids": [
+        "left_wing_tip"
+      ]
+    },
+    {
+      "id": "wing_right_main_001",
+      "group_id": "wings",
+      "template_id": 10009004,
+      "position": [
+        -0.1,
+        1.42,
+        1.05
+      ],
+      "rotation": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "scale": [
+        1.9,
+        1.45,
+        0.08
+      ],
+      "color": "#647FA4",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "silhouette"
+      ]
+    },
+    {
+      "id": "wing_left_surface_001",
+      "group_id": "wings",
+      "template_id": 10009003,
+      "position": [
+        -0.05,
+        1.45,
+        -1.0
+      ],
+      "rotation": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "scale": [
+        1.9,
+        0.04,
+        1.5
+      ],
+      "color": "#7798C3",
+      "parent_id": "wing_left_main_001",
+      "tags": [
+        "surface"
+      ]
+    },
+    {
+      "id": "wing_right_surface_001",
+      "group_id": "wings",
+      "template_id": 10009003,
+      "position": [
+        -0.05,
+        1.45,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        -8.0,
+        0.0
+      ],
+      "scale": [
+        1.9,
+        0.04,
+        1.5
+      ],
+      "color": "#7798C3",
+      "parent_id": "wing_right_main_001",
+      "tags": [
+        "surface"
+      ]
+    },
+    {
+      "id": "engine_left_body_001",
+      "group_id": "engines",
+      "template_id": 10009008,
+      "position": [
+        -1.05,
+        1.25,
+        -0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        0.48,
+        1.35,
+        0.48
+      ],
+      "color": "#344B69",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "functional"
+      ]
+    },
+    {
+      "id": "engine_right_body_001",
+      "group_id": "engines",
+      "template_id": 10009008,
+      "position": [
+        -1.05,
+        1.25,
+        0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        0.48,
+        1.35,
+        0.48
+      ],
+      "color": "#344B69",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "functional"
+      ]
+    },
+    {
+      "id": "engine_left_nozzle_001",
+      "group_id": "engines",
+      "template_id": 10009009,
+      "position": [
+        -1.85,
+        1.25,
+        -0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.64,
+        0.72,
+        0.64
+      ],
+      "color": "#25364E",
+      "parent_id": "engine_left_body_001",
+      "tags": [
+        "functional"
+      ]
+    },
+    {
+      "id": "engine_right_nozzle_001",
+      "group_id": "engines",
+      "template_id": 10009009,
+      "position": [
+        -1.85,
+        1.25,
+        0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "scale": [
+        0.64,
+        0.72,
+        0.64
+      ],
+      "color": "#25364E",
+      "parent_id": "engine_right_body_001",
+      "tags": [
+        "functional"
+      ]
+    },
+    {
+      "id": "tail_fin_main_001",
+      "group_id": "tail",
+      "template_id": 10009006,
+      "position": [
+        -1.28,
+        2.05,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.82,
+        1.1,
+        0.32
+      ],
+      "color": "#6E8DB5",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "silhouette"
+      ]
+    },
+    {
+      "id": "tail_guard_001",
+      "group_id": "tail",
+      "template_id": 10009010,
+      "position": [
+        -1.48,
+        1.72,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.78,
+        0.58,
+        0.95
+      ],
+      "color": "#A6BEDD",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "frame"
+      ]
+    },
+    {
+      "id": "engine_left_guard_001",
+      "group_id": "frames",
+      "template_id": 10009011,
+      "position": [
+        -1.78,
+        1.25,
+        -0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        0.7,
+        0.28,
+        0.7
+      ],
+      "color": "#92B3D8",
+      "parent_id": "engine_left_body_001",
+      "tags": [
+        "frame"
+      ]
+    },
+    {
+      "id": "engine_right_guard_001",
+      "group_id": "frames",
+      "template_id": 10009011,
+      "position": [
+        -1.78,
+        1.25,
+        0.73
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "scale": [
+        0.7,
+        0.28,
+        0.7
+      ],
+      "color": "#92B3D8",
+      "parent_id": "engine_right_body_001",
+      "tags": [
+        "frame"
+      ]
+    },
+    {
+      "id": "landing_skid_left_001",
+      "group_id": "landing",
+      "template_id": 10009001,
+      "position": [
+        -0.2,
+        0.83,
+        -0.45
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.45,
+        0.12,
+        0.12
+      ],
+      "color": "#2E3C50",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "landing_skid_right_001",
+      "group_id": "landing",
+      "template_id": 10009001,
+      "position": [
+        -0.2,
+        0.83,
+        0.45
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.45,
+        0.12,
+        0.12
+      ],
+      "color": "#2E3C50",
+      "parent_id": "hull_core_001",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "landing_pad_left_001",
+      "group_id": "landing",
+      "template_id": 10009007,
+      "position": [
+        -0.2,
+        0.68,
+        -0.45
+      ],
+      "rotation": [
+        -180.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.52,
+        0.36,
+        0.32
+      ],
+      "color": "#3C506C",
+      "parent_id": "landing_skid_left_001",
+      "tags": [
+        "support"
+      ]
+    },
+    {
+      "id": "landing_pad_right_001",
+      "group_id": "landing",
+      "template_id": 10009007,
+      "position": [
+        -0.2,
+        0.68,
+        0.45
+      ],
+      "rotation": [
+        -180.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.52,
+        0.36,
+        0.32
+      ],
+      "color": "#3C506C",
+      "parent_id": "landing_skid_right_001",
+      "tags": [
+        "support"
+      ]
+    }
+  ]
+}

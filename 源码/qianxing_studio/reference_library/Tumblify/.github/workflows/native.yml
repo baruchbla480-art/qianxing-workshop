@@ -1,0 +1,58 @@
+# Builds the native bridge (native/bin/box3d_blender.dll) from this repository on a
+# GitHub-hosted runner and publishes a signed build provenance attestation for it.
+# Anyone can check that a DLL came from this workflow and commit with:
+#   gh attestation verify box3d_blender.dll --repo ATFFC/tumblify
+name: Native build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'native/**'
+      - 'vendor/**'
+      - 'Build-Native.ps1'
+      - '.github/workflows/native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build box3d_blender.dll
+        shell: pwsh
+        run: ./Build-Native.ps1
+
+      - name: SHA-256
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash native/bin/box3d_blender.dll -Algorithm SHA256).Hash.ToLower()
+          "$h  box3d_blender.dll" | Out-File -Encoding ascii native/bin/box3d_blender.dll.sha256
+          Get-Content native/bin/box3d_blender.dll.sha256
+          "### box3d_blender.dll`n`nSHA-256: ``$h``" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: native/bin/box3d_blender.dll
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box3d_blender-${{ github.sha }}
+          path: |
+            native/bin/box3d_blender.dll
+            native/bin/box3d_blender.dll.sha256
+
+      - name: Attach to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.ref_name }}" native/bin/box3d_blender.dll native/bin/box3d_blender.dll.sha256 --clobber --repo "${{ github.repository }}"

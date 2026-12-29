@@ -1,0 +1,25 @@
+{
+  "release": "v2.4.0",
+  "started_at": "2026-09-22T16:33:13.399192+00:00",
+  "finished_at": "2026-09-22T16:33:19.876367+00:00",
+  "tests_run": 68,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "original_regression_tests": 42,
+  "new_recipe_tests": 26,
+  "python_version": "3.13.5",
+  "node_version": "v22.16.0",
+  "browser_smoke_examples": 6,
+  "browser_page_errors": 0,
+  "browser_backend": "python_playwright_system_chromium_same_viewer_js",
+  "user_template_unchanged": true,
+  "user_template_sha256": "641e83ac29cbbcae166590ab226d79c11e66a93545c43aa10a6a8a50dbbef7ed",
+  "relative_markdown_links_verified": true,
+  "limitations": [
+    "描边调用测试不模拟游戏实体线厚；浏览器截图只验证未标定预览。",
+    "六组截图是六个技巧输入的透视预览，不是完整用户场景的五视角验收。",
+    "人工检查已查看联系表；未进行游戏内线厚、最小缩放或碰撞标定。",
+    "Prompt 文本检查只检查关键声明存在性，不证明语义或用户身份真实性。"
+  ]
+}

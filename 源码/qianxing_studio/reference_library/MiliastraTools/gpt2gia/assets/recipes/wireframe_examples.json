@@ -1,0 +1,168 @@
+{
+  "recipe_version": "1.0.0",
+  "note": "独立技巧输入，不是已获用户确认的完整工程。所有尺度仅为预览/测试示例，不代表游戏线厚或最小缩放。",
+  "examples": [
+    {
+      "recipe_id": "horizontal_circle",
+      "shape": "xz_circle_ring",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "horizontal_circle",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009011,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          4.0,
+          0.001367,
+          4.0
+        ],
+        "color": "#9EDDD2"
+      }
+    },
+    {
+      "recipe_id": "vertical_circle",
+      "shape": "xy_circle_ring",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "vertical_circle",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009011,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          4.0,
+          0.001367,
+          4.0
+        ],
+        "color": "#9EDDD2"
+      }
+    },
+    {
+      "recipe_id": "horizontal_ellipse",
+      "shape": "xz_ellipse_ring",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "horizontal_ellipse",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009011,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          6.4,
+          0.002731,
+          3.2
+        ],
+        "color": "#9EDDD2"
+      }
+    },
+    {
+      "recipe_id": "front_rectangle",
+      "shape": "xy_rectangle_frame",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "front_rectangle",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009010,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          4.8,
+          3.2,
+          0.001367
+        ],
+        "color": "#9EDDD2"
+      }
+    },
+    {
+      "recipe_id": "horizontal_rectangle",
+      "shape": "xz_rectangle_frame",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "horizontal_rectangle",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009010,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          4.8,
+          0.002731,
+          3.2
+        ],
+        "color": "#9EDDD2"
+      }
+    },
+    {
+      "recipe_id": "side_rectangle",
+      "shape": "yz_rectangle_frame",
+      "export_component_count": 1,
+      "epsilon_is_example_only": true,
+      "component": {
+        "id": "side_rectangle",
+        "group_id": "wireframe_recipe",
+        "template_id": 10009010,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.001367,
+          3.2,
+          4.8
+        ],
+        "color": "#9EDDD2"
+      }
+    }
+  ]
+}

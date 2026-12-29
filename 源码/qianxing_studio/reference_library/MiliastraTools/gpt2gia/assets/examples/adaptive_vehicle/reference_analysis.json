@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.2.0",
+  "input_mode": "multi_view",
+  "views": [
+    {
+      "view_id": "front_view",
+      "source_ref": "示例正视参考图",
+      "orientation": "front",
+      "projection": "orthographic",
+      "reliability": "high",
+      "subject_bbox": [
+        0.1,
+        0.18,
+        0.9,
+        0.86
+      ],
+      "notes": "用于总宽、机首和起落结构。"
+    },
+    {
+      "view_id": "right_view",
+      "source_ref": "示例右视参考图",
+      "orientation": "right",
+      "projection": "orthographic",
+      "reliability": "high",
+      "subject_bbox": [
+        0.08,
+        0.2,
+        0.92,
+        0.84
+      ],
+      "notes": "用于总长、座舱、机尾和推进器轴向。"
+    },
+    {
+      "view_id": "top_view",
+      "source_ref": "示例俯视参考图",
+      "orientation": "top",
+      "projection": "orthographic",
+      "reliability": "high",
+      "subject_bbox": [
+        0.09,
+        0.1,
+        0.91,
+        0.9
+      ],
+      "notes": "用于机翼展开、左右对称与发动机间距。"
+    },
+    {
+      "view_id": "back_view",
+      "source_ref": "示例背视参考图",
+      "orientation": "back",
+      "projection": "orthographic",
+      "reliability": "medium",
+      "subject_bbox": [
+        0.14,
+        0.2,
+        0.86,
+        0.86
+      ],
+      "notes": "用于喷口、尾翼和护环。"
+    }
+  ],
+  "view_fusion": {
+    "status": "fused",
+    "coordinate_convention": "normalized_image_xy_top_left",
+    "landmarks": [
+      {
+        "landmark_id": "nose_tip",
+        "semantic": "机首最前端",
+        "target_group_id": "hull",
+        "observations": [
+          {
+            "view_id": "front_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.5,
+              0.5
+            ],
+            "confidence": "high"
+          },
+          {
+            "view_id": "right_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.9,
+              0.51
+            ],
+            "confidence": "high"
+          },
+          {
+            "view_id": "top_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.9,
+              0.5
+            ],
+            "confidence": "high"
+          }
+        ],
+        "fusion_method": "orthographic_correspondence",
+        "fused_position": [
+          2.7,
+          1.5,
+          0.0
+        ],
+        "confidence": "high",
+        "notes": "三张正交视图交叉确定。"
+      },
+      {
+        "landmark_id": "tail_center",
+        "semantic": "机尾主轴端点",
+        "target_group_id": "hull",
+        "observations": [
+          {
+            "view_id": "right_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.12,
+              0.51
+            ],
+            "confidence": "high"
+          },
+          {
+            "view_id": "top_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.12,
+              0.5
+            ],
+            "confidence": "high"
+          },
+          {
+            "view_id": "back_view",
+            "visibility": "partial",
+            "image_xy": [
+              0.5,
+              0.52
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "fusion_method": "orthographic_correspondence",
+        "fused_position": [
+          -2.3,
+          1.5,
+          0.0
+        ],
+        "confidence": "high",
+        "notes": "尾部护框造成局部遮挡，以右视和俯视为主。"
+      },
+      {
+        "landmark_id": "left_wing_tip",
+        "semantic": "左翼最外端",
+        "target_group_id": "wings",
+        "observations": [
+          {
+            "view_id": "front_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.12,
+              0.55
+            ],
+            "confidence": "high"
+          },
+          {
+            "view_id": "top_view",
+            "visibility": "visible",
+            "image_xy": [
+              0.48,
+              0.88
+            ],
+            "confidence": "high"
+          }
+        ],
+        "fusion_method": "orthographic_correspondence",
+        "fused_position": [
+          -0.1,
+          1.42,
+          -2.0
+        ],
+        "confidence": "high",
+        "notes": "用正视宽度与俯视纵向位置融合。"
+      }
+    ],
+    "silhouette_constraints": [
+      {
+        "view_id": "front_view",
+        "group_ids": [
+          "hull",
+          "wings",
+          "tail",
+          "landing"
+        ],
+        "priority": "critical",
+        "tolerance_fraction": 0.04,
+        "notes": "保持总宽、翼面高度和起落架离地关系。"
+      },
+      {
+        "view_id": "right_view",
+        "group_ids": [
+          "hull",
+          "cockpit",
+          "engines",
+          "tail",
+          "landing"
+        ],
+        "priority": "critical",
+        "tolerance_fraction": 0.04,
+        "notes": "保持总长、座舱弧线和机尾高度。"
+      },
+      {
+        "view_id": "top_view",
+        "group_ids": [
+          "hull",
+          "wings",
+          "engines"
+        ],
+        "priority": "critical",
+        "tolerance_fraction": 0.04,
+        "notes": "保持机翼展开与左右发动机间距。"
+      },
+      {
+        "view_id": "back_view",
+        "group_ids": [
+          "engines",
+          "frames",
+          "tail"
+        ],
+        "priority": "high",
+        "tolerance_fraction": 0.06,
+        "notes": "保持喷口、护环和尾翼相对位置。"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "cockpit_height_conflict",
+        "subject": "座舱顶部在右视与背视中的高度略有差异",
+        "involved_view_ids": [
+          "right_view",
+          "back_view"
+        ],
+        "resolution": "priority_view",
+        "rationale": "右视为高可靠正交图且座舱无遮挡，优先采用右视高度。"
+      }
+    ]
+  },
+  "occlusion_inference": {
+    "status": "planned",
+    "relations": [
+      {
+        "relation_id": "front_hull_hides_engines",
+        "view_id": "front_view",
+        "occluder_group_id": "hull",
+        "occluded_group_id": "engines",
+        "occlusion_fraction": [
+          0.5,
+          0.65
+        ],
+        "evidence": "正视图中机身覆盖推进器内侧，喷口外缘仍可见。",
+        "confidence": "high"
+      },
+      {
+        "relation_id": "right_cockpit_over_hull",
+        "view_id": "right_view",
+        "occluder_group_id": "cockpit",
+        "occluded_group_id": "hull",
+        "occlusion_fraction": [
+          0.12,
+          0.22
+        ],
+        "evidence": "座舱外壳覆盖机身上方局部轮廓。",
+        "confidence": "high"
+      },
+      {
+        "relation_id": "back_frames_over_engines",
+        "view_id": "back_view",
+        "occluder_group_id": "frames",
+        "occluded_group_id": "engines",
+        "occlusion_fraction": [
+          0.1,
+          0.25
+        ],
+        "evidence": "圆柱护环位于喷口外缘前方。",
+        "confidence": "medium"
+      }
+    ],
+    "hidden_geometry": [
+      {
+        "inference_id": "engine_inner_shape",
+        "target_group_id": "engines",
+        "hidden_region": "正视图被机身遮挡的推进器内侧",
+        "basis": "other_view",
+        "source_view_ids": [
+          "right_view",
+          "top_view",
+          "back_view"
+        ],
+        "action": "reconstruct",
+        "assumption": "只恢复其他视图直接可见的圆柱主体与圆锥喷口，不补内部涡轮细节。",
+        "confidence": "high"
+      }
+    ]
+  },
+  "scale_recovery": {
+    "status": "absolute_recovered",
+    "confidence": "high",
+    "basis": "整机总长 5.1 米为已知尺寸，其他轴由正交多视图比例恢复。",
+    "targets": [
+      {
+        "target_id": "vehicle_extent",
+        "group_ids": [
+          "hull",
+          "cockpit",
+          "wings",
+          "engines",
+          "tail",
+          "frames",
+          "landing"
+        ],
+        "mode": "absolute_recovered",
+        "bounds_size_m": [
+          5.1,
+          2.46,
+          4.0
+        ],
+        "reference_dimension": {
+          "kind": "known_length",
+          "value_m": 5.1,
+          "source": "示例整机长度标注",
+          "uncertainty_fraction": 0.01
+        },
+        "proportion_constraints": [
+          {
+            "numerator_axis": "x",
+            "denominator_axis": "z",
+            "target_ratio": 1.275,
+            "tolerance_fraction": 0.02,
+            "source": "右视总长与俯视总宽融合"
+          },
+          {
+            "numerator_axis": "y",
+            "denominator_axis": "x",
+            "target_ratio": 0.483,
+            "tolerance_fraction": 0.03,
+            "source": "正视总高与右视总长融合"
+          }
+        ],
+        "tolerance_fraction": 0.02
+      }
+    ]
+  }
+}

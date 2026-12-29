@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gpt2gia/assembly.schema.json",
+  "title": "GPT2GIA Assembly Intent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "groups", "relationships"],
+  "properties": {
+    "schema_version": {"const": "2.2.0"},
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["group_id", "label", "geometry_role", "closure", "continuity", "attachment", "allowed_template_ids", "primitive_priority", "primitive_priority_notes", "primitive_budget"],
+        "properties": {
+          "group_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "label": {"type": "string", "minLength": 1},
+          "geometry_role": {"enum": ["volume", "shell", "surface", "frame", "connector", "detail"]},
+          "closure": {"enum": ["closed", "open", "not_applicable"]},
+          "continuity": {"enum": ["continuous", "segmented", "independent"]},
+          "attachment": {"enum": ["connected", "attached", "floating", "independent"]},
+          "allowed_template_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": [10009001, 10009002, 10009003, 10009004, 10009005, 10009006, 10009007, 10009008, 10009009, 10009010, 10009011]}
+          },
+          "primitive_priority": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": [10009001, 10009002, 10009003, 10009004, 10009005, 10009006, 10009007, 10009008, 10009009, 10009010, 10009011]}
+          },
+          "primitive_priority_notes": {"type": "string", "minLength": 1},
+          "primitive_budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": {
+              "min": {"type": "integer", "minimum": 0},
+              "max": {"type": "integer", "minimum": 1}
+            }
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "from_group", "to_group"],
+        "properties": {
+          "type": {"enum": ["covers", "attaches_to", "connects", "supports", "mirrors"]},
+          "from_group": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "to_group": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

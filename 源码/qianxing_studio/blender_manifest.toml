@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "qianxing_workshop"
+version = "2.6.0"
+name = "千星工坊"
+tagline = "自由建模、曲面分色、素材拼装和千星文件回读"
+maintainer = "千星工坊"
+type = "add-on"
+tags = ["3D View", "Modeling", "Import-Export"]
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+[permissions]
+files = "读取用户指定的模型与参考图，写入稿件、看图和千星文件"
+network = "按需开启仅限本机的创作助手连接"

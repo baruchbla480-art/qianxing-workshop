@@ -1,0 +1,24 @@
+本目录的 splat-core.js 来自「图片转图元新版」js/splat-core.js。原仓库的 MIT 许可见 LICENSE。
+该文件完整保留了文件级 MPL-2.0 许可。源自 Golden_Water 的 mw_splat，提交 0354838。
+完整 MPL-2.0 见 LICENSES/mw_splat-MPL-2.0.txt。此处的 JS 文件即未经改写的可编辑源文件。
+SHA-256 为 f0b0a019e90d27c57268ad7ada9ea1326d4a1790affbc44eb50875b9a6a302d2。
+
+fit.cjs 按原仓库 tests/splat/parity/cases.cjs 的 runPort 顺序调用 CPU 内核并保存实际转移数量。
+原图预乘、按面积缩图、蓝噪声初始化、背景估计、逐步拟合、多尺度重分配、退火精修和 IR 回放在本机运行。
+二维候选和硬边实物分开计算。拟合时保留真实透明度，写入 GIA 时只使用不透明实片。
+需要本地 Node，使用者自己选择启用。程序不启动浏览器、不联网、不使用 WebGPU 或远程服务。
+
+2026-12-28。以下原版文件直接用于图元算法引导。许可见本目录 LICENSE 和 LICENSES/primitive-LICENSE.txt。
+图片转图元新版/js/gaussian.js 1e5f940d9cbbb0a9899f6d4f20dc8fc101498a64c88925218018a10b0b15deda
+图片转图元新版/js/gaussian-seed.js 9ea5b20005039faff0d457d12b8e25f701a59febccb4d221db349a4a034ec3e1
+图片转图元新版/js/worker-gaussian.js 098fc59b170948962208ffb40109189bc458894447af9fd8cdd62702021a8c93
+图片转图元新版/js/worker-outline.js 2b22b4c6292e4b05a8fd069eef0adbedb706f7578d4775658a5c2e127508654c
+图片转图元新版/js/geometry.js d66237dc7f3fe3b2fb82a50ce115c4a85653dfaba34d687b44699cd107208b0c
+图片转图元新版/js/imaging.js 2edfd8c58ba1d7a0f2cdeed3e616e1ac0fbb161295ab87836951107e1794c519
+图片转图元新版/js/pynum.js ce5623c582fa020405ffda5a17c15eb1346a07cae711aa3631db3008508004e1
+图片转图元新版/js/worker-fill.js 35a5f8b83e80c108878aab4d233017af09712e9ba8292d9f5943e420324b4ec1
+图片转图元新版/js/fillshaper.js 760bfb55b3a035f5cdfe44699ab921788bd7034dd7cf9d5bf4eccc7f656ea00d
+图片转图元新版/js/gorand.js f0d8f30bfeb53ed2211171fb65c55d072f77d53ef0adeb54ebf3b2755f6429ea
+图片转图元新版/js/gomath.js 96b55c1f6a8320319a563f2e35039f75fb94f970e30127793a9fad3ba6769b6d
+图片转图元新版/js/goraster.js fefeccb20abb3a98015c026164c05f88c88b951fba4ce8e433d98c42bc661af3
+图片转图元新版/js/auto-method.js 124a9fdba314b94d72227a8466fb73eb70b323e1f773e4e5e06a13049e766080

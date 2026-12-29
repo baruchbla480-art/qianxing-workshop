@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.2.0",
+  "scene_scope": "single_object",
+  "coordinate_plan": {
+    "planning_status": "planned",
+    "world_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ground_y": 0.0,
+    "scene_bounds": {
+      "min": [
+        -2.6,
+        0.35,
+        -2.1
+      ],
+      "max": [
+        2.8,
+        3.0,
+        2.1
+      ]
+    },
+    "scale_reference": {
+      "kind": "known_dimension",
+      "value": 5.1,
+      "unit": "meter",
+      "basis": "示例采用已知整机总长 5.1 米作为绝对尺度基准。"
+    },
+    "anchors": [
+      {
+        "anchor_id": "vehicle_center",
+        "position": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "purpose": "飞行器主船体几何与构图中心。",
+        "group_ids": [
+          "hull",
+          "cockpit",
+          "wings",
+          "engines",
+          "tail",
+          "frames",
+          "landing"
+        ]
+      }
+    ],
+    "zones": []
+  },
+  "camera_plan": {
+    "position": [
+      6.5,
+      4.8,
+      -8.0
+    ],
+    "target": [
+      0.0,
+      1.45,
+      0.0
+    ],
+    "fov_degrees": 45.0,
+    "depth_layers": [
+      {
+        "layer_id": "subject",
+        "order": 0,
+        "distance_range": [
+          8.0,
+          13.0
+        ],
+        "group_ids": [
+          "hull",
+          "cockpit",
+          "wings",
+          "engines",
+          "tail",
+          "frames",
+          "landing"
+        ],
+        "purpose": "primary_subject",
+        "detail_level": "high",
+        "target_screen_fraction": [
+          0.45,
+          0.85
+        ],
+        "occlusion_policy": "允许附着件局部遮挡主船体，不允许遮住座舱和整体机首轮廓。"
+      }
+    ]
+  },
+  "repeat_policy": {
+    "status": "planned",
+    "sets": [
+      {
+        "repeat_id": "paired_engine_units",
+        "prototype_instance_id": "engine_left",
+        "placement_mode": "explicit",
+        "topology_policy": "shared",
+        "spacing": {
+          "minimum": 1.0,
+          "rhythm": "沿 Z 轴镜像成对布置。"
+        },
+        "variation": {
+          "seed": 1,
+          "position_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uniform_scale_range": [
+            1.0,
+            1.0
+          ],
+          "color_policy": "fixed"
+        },
+        "invariants": [
+          "发动机与喷口的基元类型、尺寸、轴向和配色保持一致。"
+        ],
+        "instances": [
+          {
+            "instance_id": "engine_left",
+            "member_component_ids": [
+              "engine_left_body_001",
+              "engine_left_nozzle_001",
+              "engine_left_guard_001"
+            ]
+          },
+          {
+            "instance_id": "engine_right",
+            "member_component_ids": [
+              "engine_right_body_001",
+              "engine_right_nozzle_001",
+              "engine_right_guard_001"
+            ]
+          }
+        ]
+      },
+      {
+        "repeat_id": "paired_landing_units",
+        "prototype_instance_id": "landing_left",
+        "placement_mode": "explicit",
+        "topology_policy": "shared",
+        "spacing": {
+          "minimum": 0.7,
+          "rhythm": "沿 Z 轴镜像成对布置。"
+        },
+        "variation": {
+          "seed": 2,
+          "position_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uniform_scale_range": [
+            1.0,
+            1.0
+          ],
+          "color_policy": "fixed"
+        },
+        "invariants": [
+          "滑轨与落地垫的相对高度、尺寸和配色保持一致。"
+        ],
+        "instances": [
+          {
+            "instance_id": "landing_left",
+            "member_component_ids": [
+              "landing_skid_left_001",
+              "landing_pad_left_001"
+            ]
+          },
+          {
+            "instance_id": "landing_right",
+            "member_component_ids": [
+              "landing_skid_right_001",
+              "landing_pad_right_001"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "surface_content_policy": {
+    "status": "not_present",
+    "items": []
+  }
+}

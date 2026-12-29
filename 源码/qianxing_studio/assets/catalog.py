@@ -1,0 +1,299 @@
+# 纳西妲 59216889c06b · GPL-3.0 · backend/core/catalog.py。路径改本机设置，规格共用，索引补文件摘要与内部名。
+"""Index the configured library, including a bundled portable installation."""
+import base64,hashlib,json,os,re,threading
+from pathlib import Path
+from ..config import WORK, LIBRARY
+from ..protocol.specs import PRIMITIVE_DESCS, PRIMITIVE_SPECS
+ROOT=WORK
+_ROCK_MAT_FILE = Path(__file__).resolve().parent / 'data' / 'rock_materials.json'
+ROCK_MATERIALS = json.loads(_ROCK_MAT_FILE.read_text('utf-8')) if _ROCK_MAT_FILE.is_file() else {}
+_DESC_FILE = Path(__file__).resolve().parent / 'data' / 'asset_descriptions.json'
+ASSET_DESCRIPTIONS = json.loads(_DESC_FILE.read_text('utf-8')) if _DESC_FILE.is_file() else {}
+_TEMPLATE_OVERRIDE_FILE = Path(__file__).resolve().parent / 'data' / 'template_overrides.json'
+TEMPLATE_OVERRIDES = (
+    json.loads(_TEMPLATE_OVERRIDE_FILE.read_text('utf-8')).get('overrides', {})
+    if _TEMPLATE_OVERRIDE_FILE.is_file() else {}
+)
+_CHECKS=json.loads((Path(__file__).resolve().parent/'binding_checks.json').read_bytes())
+PRIMITIVES={v["prefab_id"]:(v["zh"],name) for name,v in PRIMITIVE_SPECS.items()}
+TAGS={'建筑':['House','Build','Minju','Huishi','ShenShe','房屋','建筑','塔楼','门楼'],'植被':['Tree','Grass','Flower','Plant','Lvy','灌木','乔木','花丛','树'],'岩石':['Rock','Stone','岩石','石块'],'道路':['Road','Path','道路','地板','楼梯'],'机关':['Prop','交互机关','挑战装置'],'地块':['Tile','地块'],'生物':['Monster','Animal','生物']}
+
+def _block_catalog():
+    # 千星 MCP src/scene/blocks.mjs (MIT) 考据见 THIRD_PARTY_NOTICES.md。
+    # 原始 CN 7.1 的尺寸和颜色保留作参考，绝不覆盖 7.3.0 的 GLB 实测值。
+    name='reference_library/千星MCP/src/scene/blocks.mjs'
+    raw=(Path(__file__).resolve().parents[1]/name).read_bytes()
+    source=hashlib.sha256(raw).hexdigest()
+    items=json.loads(re.search(rb'BLOCK_CATALOG=(\[.+?\]);',raw,re.S)[1])
+    return {row['templateId']:dict(row,source=name,sha256=source,version='CN 7.1',
+             unit=[c/row['baseSize'] for c in row['baseScale']]) for row in items}
+
+
+_BLOCKS=_block_catalog()
+
+
+def has_index(root):
+    return (root/'catalog.json').is_file() or (root/'inventory.json').is_file()
+
+
+class Catalog:
+    def __init__(self,path=None,*,data_dir=None,use_bindings=True):
+        base=Path(data_dir) if data_dir is not None else ROOT
+        config=base/'config.local.json'
+        local=json.loads(config.read_text('utf-8-sig')) if config.is_file() else {}
+        bundled='library' if has_index(base/'library') else '../Miliastra-Asset-Library'
+        configured=path or str(LIBRARY) or local.get('assetRoot')
+        self.root=(base/(configured or bundled)).resolve()
+        self.install_root=self.root if configured or has_index(self.root) else base/'library'
+        self.path=base/'projects'/'bindings.json';self.path.parent.mkdir(parents=True,exist_ok=True)
+        self.bindings=json.loads(self.path.read_text('utf-8')) if use_bindings and self.path.is_file() else {}
+        self.assets=[];self.by_id={};self.by_template={};self.lock=threading.RLock();self.available=False
+        self.schema=None;self.game_version=None
+        self.load()
+
+    def _apply_specials(self, a, int_ids):
+        if int_ids and int_ids[0] in PRIMITIVES:
+            a['primitive']=PRIMITIVES[int_ids[0]][1]
+        # Extraction retained a sample instance translation for water.
+        # This correction only affects the external mesh preview;
+        # GIA references the untouched native template and node TRS.
+        water_ids={str(x) for x in int_ids}&{'10005106','10005107','10005108'}
+        if water_ids:
+            offset=14.239 if '10005108' in water_ids else 8.710000038
+            a.update(previewOffset=[offset,0,0],previewMaterial='water',previewNote='原生水体，外部水材质近似，游戏内效果待验证')
+        rock_key=(a.get('internalName') or '').replace('Beyd_Gadget_','Beyd_Object_',1)
+        rock_mat=ROCK_MATERIALS.get(rock_key)
+        if rock_mat:
+            a['rockMaterial']=rock_mat
+
+    def _model_url(self, ident, rel, sha256=''):
+        ver = (sha256 or '')[:12]
+        if not ver and rel:
+            try:
+                st = (self.root / rel).stat()
+                ver = f'{st.st_size:x}-{st.st_mtime_ns:x}'
+            except OSError:
+                ver = ''
+        return f'/models/{ident}.glb?v={ver}' if ver else f'/models/{ident}.glb'
+
+    def load(self):
+        v2=self.root/'catalog.json'
+        inventory=self.root/'inventory.json';master=self.root/'master-verification.json'
+        thumbs_dir=self.root/'thumbs'
+        thumb_files={p.name for p in thumbs_dir.iterdir() if p.is_file()} if thumbs_dir.is_dir() else set()
+        if v2.is_file():
+            raw=v2.read_bytes()
+            doc=json.loads(raw)
+            original=hashlib.sha256(raw).hexdigest()==_CHECKS['catalog_sha256']
+            self.schema=doc.get('schema','nahidagia-library/2')
+            self.game_version=doc.get('gameVersion')
+            for r in doc.get('assets',[]):
+                rel=r.get('file') or r.get('glb')
+                if not rel:continue
+                raw_id=r['id'];ident=str(raw_id)
+                internal=r.get('internalName') or r.get('internal_name') or ident
+                name=r['name']
+                category=r.get('category','建筑装饰')
+                aliases=list(r.get('aliases') or [dict(id=ident,name=name)])
+                extra_tags=list(r.get('tags',[]))
+                int_ids=[]
+                if isinstance(raw_id,int) and not isinstance(raw_id,bool):int_ids.append(raw_id)
+                for al in aliases:
+                    aid=al.get('id')
+                    if isinstance(aid,int) and not isinstance(aid,bool) and aid not in int_ids:int_ids.append(aid)
+                    elif isinstance(aid,str) and aid.isdecimal() and int(aid) not in int_ids:int_ids.append(int(aid))
+                # 同名内部资源可能在新版本换形。仅对本机已比对过的那批模型套用补充编号。
+                ov=TEMPLATE_OVERRIDES.get(internal)
+                if ov and (str(self.game_version).removesuffix('.0')!=str(_CHECKS['gameVersion'])
+                           or _CHECKS['models'].get(internal)!=(r.get('mesh') or {}).get('sha256')):ov=None
+                if ov:
+                    if not int_ids and isinstance(ov.get('id'),int) and not isinstance(ov['id'],bool):
+                        legacy_id=ident
+                        raw_id=ov['id']
+                        ident=str(raw_id)
+                        name=ov.get('name') or name
+                        category=ov.get('category') or category
+                        aliases=[dict(id=str(al['id']),name=al['name']) for al in (ov.get('aliases') or [dict(id=ident,name=name)])]
+                        int_ids=[raw_id]
+                        for al in aliases:
+                            aid=al.get('id')
+                            if isinstance(aid,str) and aid.isdecimal() and int(aid) not in int_ids:int_ids.append(int(aid))
+                        if legacy_id!=ident and not any(str(al.get('id'))==legacy_id for al in aliases):
+                            aliases.append(dict(id=legacy_id,name=name))
+                        extra_tags=list(dict.fromkeys([*ov.get('tags',[]),*extra_tags]))
+                    for lid in ov.get('legacyIds',()):
+                        lid_str=str(lid)
+                        if lid_str!=ident and not any(str(al.get('id'))==lid_str for al in aliases):
+                            aliases.append(dict(id=lid_str,name=name))
+                dims=r.get('dimensions') or [0,0,0]
+                if (not isinstance(dims,(tuple,list)) or len(dims)!=3 or
+                    any(type(x) not in (float,int) or not 0<=x<float('inf') for x in dims)):
+                    dims=[0,0,0]
+                raw_bc=r.get('boundsCenter')
+                bc=list(raw_bc) if isinstance(raw_bc,(list,tuple)) and len(raw_bc)==3 else [0.0,dims[1]/2.0,0.0]
+                foot_offset=0.0 if dims[1]<=1e-5 else round(dims[1]/2.0-bc[1],4)
+                searchable=' '.join([internal,str(name),*[str(al.get('name','')) for al in aliases],*[str(x) for x in int_ids]])
+                tags=list(dict.fromkeys([*extra_tags,*[tag for tag,terms in TAGS.items() if any(t.casefold() in searchable.casefold() for t in terms)]]))
+                mesh=r.get('mesh') or {}
+                a=dict(id=ident,name=name,desc=r.get('desc',''),category=category,internalName=internal,aliases=[dict(id=str(al['id']),name=al['name']) for al in aliases],templateId=int_ids[0] if int_ids else None,tags=tags,dimensions=dims,boundsCenter=bc,footOffsetY=foot_offset,triangles=mesh.get('triangles',r.get('triangles',0)),modelUrl=self._model_url(ident,rel,mesh.get('sha256','')),glb=rel,warnings=r.get('warnings',[]),primitive=None)
+                a['sha256']=mesh.get('sha256','')
+                block=_BLOCKS.get(a['templateId']) if original else None
+                if block:
+                    a['historicalBlock']=block
+                    if not any(al['name']==block['name'] for al in a['aliases']):
+                        a['aliases'].append(dict(id=ident,name=block['name']))
+                if not max(dims):a['sizeUnknown']=True
+                if r.get('thumb'):a['thumb']=r['thumb']
+                self._apply_specials(a,int_ids)
+                self.assets.append(a)
+            self.available=True
+        elif inventory.is_file():
+            self.schema='nahidagia-library/1'
+            rows=json.loads(inventory.read_text('utf-8-sig'))
+            stats={x['internal_name']:x for x in json.loads(master.read_text('utf-8-sig'))['assets']} if master.is_file() else {}
+            grouped={}
+            for r in rows:
+                if not r.get('glb'):continue
+                grouped.setdefault(r['internal_name'],[]).append(r)
+            for internal,group in grouped.items():
+                r=group[0];ident=str(r['id']);data=stats.get(internal,{})
+                ids=[str(x['id']) for x in group if isinstance(x.get('id'),int)]
+                size=data.get('dimensions_in_blender') or [0,0,0];size=[size[0],size[2],size[1]]
+                bc=[0.0,size[1]/2.0,0.0]
+                searchable=' '.join([internal,*[str(x.get('name','')) for x in group],*ids])
+                tags=[tag for tag,terms in TAGS.items() if any(t.casefold() in searchable.casefold() for t in terms)]
+                a=dict(id=ident,name=r['name'],category=r['group'],internalName=internal,aliases=[dict(id=str(x['id']),name=x['name']) for x in group],templateId=int(ids[0]) if ids else None,tags=tags,dimensions=size,boundsCenter=bc,footOffsetY=0.0,triangles=data.get('total_triangles',r.get('triangles',0)),modelUrl=self._model_url(ident,r['glb']),glb=r['glb'],warnings=r.get('warnings',[]),primitive=None)
+                self._apply_specials(a,[int(x) for x in ids])
+                self.assets.append(a)
+            self.available=True
+        for tid,(name,kind) in PRIMITIVES.items():
+            if not any(a['id']==str(tid) for a in self.assets):
+                pdims=list(PRIMITIVE_SPECS[kind]['unit_size_game'])
+                pfoot=0.0 if kind=='plane' else 0.5
+                self.assets.append(dict(id=str(tid),name=name,desc=PRIMITIVE_DESCS.get(tid,''),category='几何体',internalName='primitive_'+kind,aliases=[],templateId=tid,tags=['基元'],dimensions=pdims,boundsCenter=[0.0,0.0,0.0],footOffsetY=pfoot,triangles=0,modelUrl=None,glb=None,warnings=[],primitive=kind))
+        self.assets.sort(key=lambda a:(a['category'],a['name'],a['id']))
+        for a in self.assets:
+            if a['id'] in self.bindings:a['templateId']=int(self.bindings[a['id']]);a['userBinding']=True
+            desc = a.get('desc') or ASSET_DESCRIPTIONS.get(a['internalName']) or ''
+            if desc:
+                a['desc'] = desc
+            elif 'desc' in a and not a['desc']:
+                a.pop('desc', None)
+            if thumb_files and f"{a['internalName']}.webp" in thumb_files:
+                a['thumb']=f"thumbs/{a['internalName']}.webp"
+                a['thumbUrl']=f"/thumbs/{a['id']}.webp"
+            a['exportable']=bool(a['templateId']);self.by_id[a['id']]=a
+            self.by_id.setdefault(a['internalName'],a)
+            for alias in a['aliases']:self.by_id.setdefault(alias['id'],a)
+            if a['templateId']:self.by_template.setdefault(a['templateId'],a)
+
+    def public(self,a):return {k:v for k,v in a.items() if k not in ('glb','thumb')}
+    def all(self):return [self.public(a) for a in self.assets]
+    def search_page(self,query='',category='',ready=False,limit=60,offset=0,style='',exclude_primitives=False,min_size=None,max_size=None,sort='relevance',strict=True):
+        if type(strict) is not bool:raise ValueError('严格匹配须为布尔值')
+        q_clean=str(query or '').strip()
+        q_low=q_clean.casefold()
+        tokens=[x.casefold() for x in re.split(r'[\s,，]+',q_clean) if x]
+        style_low=str(style or '').strip().casefold()
+        all_hits=[]
+        for a in self.assets:
+            if category and category not in (a['category'],*a['tags']):continue
+            if ready and not a['exportable']:continue
+            if exclude_primitives and a.get('primitive'):continue
+            if style_low:
+                style_blob=' '.join([a['name'],a.get('desc',''),a['internalName'],*a['tags']]).casefold()
+                if style_low not in style_blob:continue
+            dims=a.get('dimensions') or [1,1,1]
+            max_dim=max(dims)
+            if not a.get('sizeUnknown'):
+                if min_size is not None and max_dim < float(min_size):continue
+                if max_size is not None and max_dim > float(max_size):continue
+            name_low=a['name'].casefold()
+            desc_low=a.get('desc','').casefold()
+            tag_low=' '.join([a['category'],*a['tags']]).casefold()
+            alias_low=' '.join([a['id'],a['internalName'],str(a.get('templateId') or a.get('conflict') or ''),
+                                *[str(x[k]) for x in a['aliases'] for k in ('id','name')]]).casefold()
+            reference=getattr(self,'references',{}).get(str(a.get('originalTemplate')), {})
+            icon=reference.get('icon','').casefold()
+            fields={'名称':name_low,'分类或标签':tag_low,'描述':desc_low,'编号或别名':alias_low,'图鉴图标':icon}
+            full_text=' '.join(fields.values())
+            if tokens:
+                matched=0
+                score=0
+                for t in tokens:
+                    if t not in full_text:continue
+                    matched+=1
+                    if t in name_low:score+=8
+                    elif t in tag_low:score+=5
+                    elif t in desc_low:score+=3
+                    else:score+=2
+                if not matched:continue
+                if q_low in (a['id'].casefold(),str(a.get('templateId'))):score+=200
+                if q_low==a.get('historicalBlock',{}).get('name'):score+=110
+                if q_low and q_low in name_low:score+=50
+                elif q_low and q_low in desc_low:score+=20
+                if matched<len(tokens) and strict:continue
+                if matched==len(tokens):score+=100
+                why={t:[k for k,v in fields.items() if t in v] for t in tokens if t in full_text}
+                hit=dict(a,matchedBy=why)
+                if not strict:
+                    hit['missingWords']=list(dict.fromkeys(t for t in tokens if t not in why))
+                all_hits.append((score,max_dim,hit))
+            else:
+                all_hits.append((0,max_dim,a))
+        ranked=all_hits
+        if sort=='size_desc':
+            ranked.sort(key=lambda v:(-v[1],-v[0],v[2]['name']))
+        elif sort=='size_asc':
+            ranked.sort(key=lambda v:(v[1],-v[0],v[2]['name']))
+        elif sort=='name':
+            ranked.sort(key=lambda v:(v[2]['name'],v[2]['id']))
+        else:
+            ranked.sort(key=lambda v:(-v[0],v[2]['name']))
+        if not strict:ranked.sort(key=lambda v:len(v[2].get('missingWords',())))
+        total=len(ranked)
+        lim=max(1,min(500,int(limit)))
+        off=max(0,int(offset))
+        page=[self.public(a) for _,_,a in ranked[off:off+lim]]
+        result=dict(assets=page,totalMatched=total,offset=off,limit=lim)
+        if not total and tokens:
+            # 千星 MCP assets.mjs 的缺词建议，不将建议冒充匹配。
+            chars=set(''.join(tokens))
+            names={a['name'] for a in self.assets if not category or category in (a['category'],*a['tags'])}
+            scores={name:len(chars.intersection(name.casefold())) for name in names}
+            result['didYouMean']=sorted((k for k,v in scores.items() if v>=max(2,len(chars)*.6)),
+                                       key=lambda k:(-scores[k],len(k),k))[:10]
+        return result
+
+    def search(self,query='',category='',ready=False,limit=60,offset=0,style='',exclude_primitives=False,min_size=None,max_size=None,sort='relevance'):
+        return self.search_page(query=query,category=category,ready=ready,limit=limit,offset=offset,style=style,exclude_primitives=exclude_primitives,min_size=min_size,max_size=max_size,sort=sort)['assets']
+
+    def read_thumbnail_b64(self,ident):
+        try:
+            path=self.thumb_path(ident)
+            return base64.b64encode(path.read_bytes()).decode('ascii')
+        except FileNotFoundError:
+            return None
+    def model_path(self,ident):
+        a=self.by_id.get(str(ident))
+        if not a or not a.get('glb'):raise FileNotFoundError('模型文件不存在')
+        p=(self.root/a['glb']).resolve()
+        if not p.is_relative_to(self.root) or not p.is_file():raise FileNotFoundError('模型路径无效')
+        return p
+    def thumb_path(self,ident):
+        a=self.by_id.get(str(ident))
+        if not a or not a.get('thumb'):raise FileNotFoundError('缩略图文件不存在')
+        p=(self.root/a['thumb']).resolve()
+        if not p.is_relative_to(self.root) or not p.is_file():raise FileNotFoundError('缩略图路径无效')
+        return p
+    def bind(self,ident,tid):
+        if str(ident) not in self.by_id:raise ValueError('未找到这个模型')
+        if isinstance(tid,bool) or not isinstance(tid,int) or not 1<=tid<=0xffffffff:raise ValueError('模板编号必须是有效的整数')
+        with self.lock:
+            a=self.by_id[str(ident)];self.bindings[a['id']]=tid;tmp=self.path.with_suffix('.tmp');tmp.write_text(json.dumps(self.bindings,ensure_ascii=False,indent=2),'utf-8');tmp.replace(self.path)
+            a.update(templateId=tid,exportable=True,userBinding=True)
+            self.by_template.clear()
+            for asset in self.assets:
+                if asset['templateId']:
+                    self.by_template.setdefault(asset['templateId'],asset)
+        return self.public(a)

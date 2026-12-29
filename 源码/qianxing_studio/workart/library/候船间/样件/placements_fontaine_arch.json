@@ -1,0 +1,2312 @@
+{
+  "schema": "ag.studio.v1.placement",
+  "compatible_with": [
+    "stage4.tea-source.v1",
+    "stage3.request.v1"
+  ],
+  "units": "metres",
+  "coordinate_system": "Blender +Z-up metres, front -Y, right +X",
+  "project_id": "ag.waterside_waiting_hall.v1",
+  "instance_id": "hall_fontaine_arch_clear",
+  "lineage_id": "920839a5ac464a93958601cbb9c86965",
+  "revision": 13,
+  "sample_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\blends\\waiting_hall_fontaine_arch.blend",
+  "blend_sha256": "91f6675c724d053219548e87f9bb9d0e73f88fd311d24c1050a46befe1a57d81",
+  "reproduce_entry": "",
+  "in_game_verified": false,
+  "summary": {
+    "total_placements": 12,
+    "real_mesh_count": 12,
+    "standin_count": 0,
+    "unbound_count": 0,
+    "exportable_all": true,
+    "locked_count": 1,
+    "hand_placed_count": 1
+  },
+  "placements": {
+    "lamp.beam.L": {
+      "part_id": "lamp.beam.L",
+      "source_uid": "9e0dc45db51d415987d383d748517b56",
+      "owner_id": "lighting",
+      "group_id": "hall_lighting",
+      "role": "lamp",
+      "asset_id": 20002018,
+      "asset_name": "金属挂灯",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-2.blend",
+        "root_name": "金属挂灯",
+        "precision": "unverified",
+        "dependencies": [
+          "bebd800136d4d7c128fc3c2d96a778c90d4c2dd8ce377da2d6fea38e64b00932",
+          "d2681f0203f29f9426796f33a2c5ac05a5e04fcbcd0cf820fa7f25f737c21de5",
+          "ebc7b170686cb53f6e835c0ca38782b8b764e0eac44768d659680b1c2989af61"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002018,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "23eadeb7e72c3d7f02be95b199d9102984ce1009c7063715aeec886ead64691f"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "hang_under_beam",
+      "anchor_world": [
+        -1.48,
+        -0.35,
+        3.28
+      ],
+      "hit_object": "frame.beam.main",
+      "hit_part_id": "frame.beam.main",
+      "hit_normal": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "location": [
+        -1.5582151,
+        -0.6419008,
+        2.8367526
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        -0.2617994
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "world_matrix": [
+        [
+          1.1108147,
+          0.2976419,
+          0.0,
+          -1.5582151
+        ],
+        [
+          -0.2976419,
+          1.1108147,
+          0.0,
+          -0.6419008
+        ],
+        [
+          0.0,
+          0.0,
+          1.15,
+          2.8367526
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "tip_local": [
+          4e-07,
+          0.2627809,
+          0.3854325
+        ],
+        "top_spread_xy_m": [
+          0.155499,
+          0.155498
+        ],
+        "tip_source": "evaluated_mesh_tip",
+        "sink_m": 0.0,
+        "effective_sink_m": 0.0,
+        "auto_slope_embed": true,
+        "slope_beam_contact": {
+          "slope_deg": 0.0,
+          "r_slope_m": 0.0,
+          "auto_embed_z_m": 0.0,
+          "effective_sink_m": 0.0,
+          "center_perp_embed_m": 0.0,
+          "max_perp_embed_m": 0.0,
+          "uphill_air_gap_m": 0.0,
+          "beam_thickness_m": null,
+          "beam_top_clearance_m": null,
+          "pierces_beam_top": false,
+          "clamped_for_beam_top": false,
+          "warnings": []
+        },
+        "target_anchor_world": [
+          -1.48,
+          -0.35,
+          3.28
+        ]
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "lamp.beam.R": {
+      "part_id": "lamp.beam.R",
+      "source_uid": "63279f1eb1a44e58bd1d12f6479cf450",
+      "owner_id": "lighting",
+      "group_id": "hall_lighting",
+      "role": "lamp",
+      "asset_id": 20002018,
+      "asset_name": "金属挂灯",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-2.blend",
+        "root_name": "金属挂灯",
+        "precision": "unverified",
+        "dependencies": [
+          "bebd800136d4d7c128fc3c2d96a778c90d4c2dd8ce377da2d6fea38e64b00932",
+          "d2681f0203f29f9426796f33a2c5ac05a5e04fcbcd0cf820fa7f25f737c21de5",
+          "ebc7b170686cb53f6e835c0ca38782b8b764e0eac44768d659680b1c2989af61"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002018,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "23eadeb7e72c3d7f02be95b199d9102984ce1009c7063715aeec886ead64691f"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "hang_under_beam",
+      "anchor_world": [
+        1.48,
+        -0.35,
+        3.28
+      ],
+      "hit_object": "frame.beam.main",
+      "hit_part_id": "frame.beam.main",
+      "hit_normal": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "location": [
+        1.5582142,
+        -0.641901,
+        2.8367526
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.2617994
+      ],
+      "scale": [
+        1.15,
+        1.15,
+        1.15
+      ],
+      "world_matrix": [
+        [
+          1.1108147,
+          -0.2976419,
+          0.0,
+          1.5582142
+        ],
+        [
+          0.2976419,
+          1.1108147,
+          0.0,
+          -0.641901
+        ],
+        [
+          0.0,
+          0.0,
+          1.15,
+          2.8367526
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "tip_local": [
+          4e-07,
+          0.2627809,
+          0.3854325
+        ],
+        "top_spread_xy_m": [
+          0.155499,
+          0.155498
+        ],
+        "tip_source": "evaluated_mesh_tip",
+        "sink_m": 0.0,
+        "effective_sink_m": 0.0,
+        "auto_slope_embed": true,
+        "slope_beam_contact": {
+          "slope_deg": 0.0,
+          "r_slope_m": 0.0,
+          "auto_embed_z_m": 0.0,
+          "effective_sink_m": 0.0,
+          "center_perp_embed_m": 0.0,
+          "max_perp_embed_m": 0.0,
+          "uphill_air_gap_m": 0.0,
+          "beam_thickness_m": null,
+          "beam_top_clearance_m": null,
+          "pierces_beam_top": false,
+          "clamped_for_beam_top": false,
+          "warnings": []
+        },
+        "target_anchor_world": [
+          1.48,
+          -0.35,
+          3.28
+        ]
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "seat.bench.main": {
+      "part_id": "seat.bench.main",
+      "source_uid": "51337bcc850640529d5b67ebd363906c",
+      "owner_id": "seating",
+      "group_id": "waiting_seating",
+      "role": "seat",
+      "asset_id": 20003286,
+      "asset_name": "金属长椅",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-2.blend",
+        "root_name": "金属长椅",
+        "precision": "unverified",
+        "dependencies": [
+          "792a18e33f25e22c1e261cac3a396a489bb3fae90becc29deda728792a3cf7c2"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20003286,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "77ce31aeb9c8f9aafab4ce8de1a4937f42f9ae2e96994d9db9370fa737541daa"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        -2.38,
+        0.12,
+        0.45
+      ],
+      "hit_object": "floor.hall",
+      "hit_part_id": "floor.hall",
+      "hit_normal": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        -2.38,
+        0.12,
+        0.450008
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        -1.5707963
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ],
+      "world_matrix": [
+        [
+          0.0,
+          0.94,
+          0.0,
+          -2.38
+        ],
+        [
+          -0.94,
+          0.0,
+          0.0,
+          0.12
+        ],
+        [
+          0.0,
+          0.0,
+          0.94,
+          0.450008
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": true,
+      "locked": true,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          -2.38,
+          0.12,
+          0.450008
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          -1.5707963
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.94
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              -2.751616,
+              1.003373,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              -2.554933,
+              1.003373,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              -2.203244,
+              1.003373,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              -2.006562,
+              1.003373,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 4,
+            "world_xyz": [
+              -2.751616,
+              0.755148,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 5,
+            "world_xyz": [
+              -2.554933,
+              0.755148,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 6,
+            "world_xyz": [
+              -2.203244,
+              0.755148,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 7,
+            "world_xyz": [
+              -2.006562,
+              0.755148,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 8,
+            "world_xyz": [
+              -2.751616,
+              -0.515148,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 9,
+            "world_xyz": [
+              -2.554933,
+              -0.515148,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 10,
+            "world_xyz": [
+              -2.203244,
+              -0.515148,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 11,
+            "world_xyz": [
+              -2.006562,
+              -0.515148,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 12,
+            "world_xyz": [
+              -2.751616,
+              -0.763373,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 13,
+            "world_xyz": [
+              -2.554933,
+              -0.763373,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 14,
+            "world_xyz": [
+              -2.203244,
+              -0.763373,
+              0.450001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 15,
+            "world_xyz": [
+              -2.006562,
+              -0.763373,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": 1e-06,
+        "min_gap_m": 0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "table.tea.side": {
+      "part_id": "table.tea.side",
+      "source_uid": "e1d85766d4b3415d8d55c4803b8af788",
+      "owner_id": "seating",
+      "group_id": "waiting_seating",
+      "role": "table",
+      "asset_id": 20003251,
+      "asset_name": "金属桌子",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-3.blend",
+        "root_name": "金属桌子",
+        "precision": "unverified",
+        "dependencies": [
+          "d8cb46f8cadc493cfa3c3eb13e4202ab65d83cb815ae5b695885860ee0f857f8"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20003251,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "61a12c287892e4256e5c7e704faba2683f114d12d73b228d1961b93b16788b5b"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        -2.12,
+        -1.62,
+        0.45
+      ],
+      "hit_object": "floor.hall",
+      "hit_part_id": "floor.hall",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        -2.12,
+        -1.62,
+        0.453797
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.44,
+        0.56,
+        0.72
+      ],
+      "world_matrix": [
+        [
+          0.44,
+          0.0,
+          0.0,
+          -2.12
+        ],
+        [
+          0.0,
+          0.56,
+          0.0,
+          -1.62
+        ],
+        [
+          0.0,
+          0.0,
+          0.72,
+          0.453797
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          -2.12,
+          -1.62,
+          0.453797
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.44,
+          0.56,
+          0.72
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              -2.543104,
+              -1.849444,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              -2.543104,
+              -1.619999,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              -2.543104,
+              -1.390555,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              -2.47682,
+              -1.849444,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 4,
+            "world_xyz": [
+              -2.47682,
+              -1.619999,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 5,
+            "world_xyz": [
+              -2.47682,
+              -1.390555,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 6,
+            "world_xyz": [
+              -1.771623,
+              -1.849444,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 7,
+            "world_xyz": [
+              -1.771623,
+              -1.619999,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 8,
+            "world_xyz": [
+              -1.771623,
+              -1.390555,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 9,
+            "world_xyz": [
+              -1.70534,
+              -1.849444,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 10,
+            "world_xyz": [
+              -1.70534,
+              -1.619999,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 11,
+            "world_xyz": [
+              -1.70534,
+              -1.390555,
+              0.45
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": -0.0,
+        "min_gap_m": -0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "rack.display": {
+      "part_id": "rack.display",
+      "source_uid": "0ede56fb7f9d4f1fa717dd6268d6c3c3",
+      "owner_id": "display",
+      "group_id": "hall_display",
+      "role": "rack",
+      "asset_id": 20003338,
+      "asset_name": "金属书架",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-2.blend",
+        "root_name": "金属书架（2）",
+        "precision": "unverified",
+        "dependencies": [
+          "711c2c5091dcac93228c7352859af5ee97981fc17fb413fa5eccbe0ab15e9a09"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20003338,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "b2bda88288e0fc641de3401d8167b3fe0b04e5af414656faf56be4d92beebd01"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        2.02,
+        1.58,
+        0.45
+      ],
+      "hit_object": "floor.hall",
+      "hit_part_id": "floor.hall",
+      "hit_normal": [
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        2.02,
+        1.58,
+        0.46746
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.88,
+        0.78,
+        0.96
+      ],
+      "world_matrix": [
+        [
+          0.88,
+          0.0,
+          0.0,
+          2.02
+        ],
+        [
+          0.0,
+          0.78,
+          0.0,
+          1.58
+        ],
+        [
+          0.0,
+          0.0,
+          0.96,
+          0.46746
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          2.02,
+          1.58,
+          0.46746
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.88,
+          0.78,
+          0.96
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              1.479222,
+              1.832665,
+              0.462566
+            ],
+            "signed_gap_m": 0.012566
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              1.490396,
+              1.32189,
+              0.452636
+            ],
+            "signed_gap_m": 0.002636
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              1.702943,
+              1.821441,
+              0.462685
+            ],
+            "signed_gap_m": 0.012685
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              1.855175,
+              1.314223,
+              0.464154
+            ],
+            "signed_gap_m": 0.014154
+          },
+          {
+            "foot_index": 4,
+            "world_xyz": [
+              1.996038,
+              1.238931,
+              0.45616
+            ],
+            "signed_gap_m": 0.00616
+          },
+          {
+            "foot_index": 5,
+            "world_xyz": [
+              1.991301,
+              1.461325,
+              0.462796
+            ],
+            "signed_gap_m": 0.012796
+          },
+          {
+            "foot_index": 6,
+            "world_xyz": [
+              1.989926,
+              1.848451,
+              0.455909
+            ],
+            "signed_gap_m": 0.005909
+          },
+          {
+            "foot_index": 7,
+            "world_xyz": [
+              2.310564,
+              1.263086,
+              0.45757
+            ],
+            "signed_gap_m": 0.00757
+          },
+          {
+            "foot_index": 8,
+            "world_xyz": [
+              2.315844,
+              1.845633,
+              0.464975
+            ],
+            "signed_gap_m": 0.014975
+          },
+          {
+            "foot_index": 9,
+            "world_xyz": [
+              2.512165,
+              1.252784,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 10,
+            "world_xyz": [
+              2.522432,
+              1.855899,
+              0.45092
+            ],
+            "signed_gap_m": 0.00092
+          }
+        ],
+        "max_gap_m": 0.014975,
+        "min_gap_m": -0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "vista.maple.tree": {
+      "part_id": "vista.maple.tree",
+      "source_uid": "43b369ba03cf40cd9734d8bf40a612b5",
+      "owner_id": "foliage",
+      "group_id": "waterside_vista",
+      "role": "canopy",
+      "asset_id": 20001199,
+      "asset_name": "乔木4",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-3.blend",
+        "root_name": "乔木4",
+        "precision": "unverified",
+        "dependencies": [
+          "4201df2ff23b1df204475c94dd8beac5cd901f6eeda8993803b0c03d2f53a279",
+          "a5586bc0518addfa9e4488727d47ac6f91e8c43ec4cc9a501fdab90bcfb02309"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20001199,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "e52b4c5003d5cdcf1f1a8345e9f16a7260aa217056eff3832dc3384a96823a30"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        3.6,
+        4.95,
+        0.0
+      ],
+      "hit_object": "site.quay.paving",
+      "hit_part_id": "site.quay.paving",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        3.6,
+        4.95,
+        0.015631
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.4363323
+      ],
+      "scale": [
+        0.82,
+        0.82,
+        0.82
+      ],
+      "world_matrix": [
+        [
+          0.7431724,
+          -0.346547,
+          0.0,
+          3.6
+        ],
+        [
+          0.346547,
+          0.7431724,
+          0.0,
+          4.95
+        ],
+        [
+          0.0,
+          0.0,
+          0.82,
+          0.015631
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          3.6,
+          4.95,
+          0.015631
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.4363323
+        ],
+        "scale": [
+          0.82,
+          0.82,
+          0.82
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              3.599413,
+              4.94996,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": 0.0,
+        "min_gap_m": 0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "vista.shrub.edge": {
+      "part_id": "vista.shrub.edge",
+      "source_uid": "15093603d98f44d388db77d72aa674f0",
+      "owner_id": "foliage",
+      "group_id": "waterside_vista",
+      "role": "canopy",
+      "asset_id": 20002359,
+      "asset_name": "灌木",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-3.blend",
+        "root_name": "灌木（15）",
+        "precision": "unverified",
+        "dependencies": [
+          "3120daeb17abadaa133c2813f58a52a01f9f2ab2c794f3a22932beaa9a2e5579"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002359,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "d1089e85e896d35521951f6a8256d3f1d0667f0a80873ab288ea5f902f1bf2b2"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        3.85,
+        2.65,
+        0.0
+      ],
+      "hit_object": "site.quay.paving",
+      "hit_part_id": "site.quay.paving",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        3.85,
+        2.65,
+        0.048889
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        -0.3490659
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "world_matrix": [
+        [
+          0.6765787,
+          0.2462545,
+          0.0,
+          3.85
+        ],
+        [
+          -0.2462545,
+          0.6765787,
+          0.0,
+          2.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.72,
+          0.048889
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          3.85,
+          2.65,
+          0.048889
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          -0.3490659
+        ],
+        "scale": [
+          0.72,
+          0.72,
+          0.72
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              3.845323,
+              2.659537,
+              -0.0
+            ],
+            "signed_gap_m": -0.0
+          }
+        ],
+        "max_gap_m": -0.0,
+        "min_gap_m": -0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "vista.far_bamboo": {
+      "part_id": "vista.far_bamboo",
+      "source_uid": "7f7e86cae52b48e7b144d842873d8184",
+      "owner_id": "foliage",
+      "group_id": "waterside_vista",
+      "role": "canopy",
+      "asset_id": 20001003,
+      "asset_name": "竹子",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-3.blend",
+        "root_name": "竹子",
+        "precision": "unverified",
+        "dependencies": [
+          "cf39c856e2b839407c57029aef9bd3120d91ccb207f10c98cf0bda51136df004",
+          "d452771ad5c196fe15227264be88186de1c21354c5d34d71093b7c7524a0b40c"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20001003,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "7f22f2246767754626aedf30c459d2667b0142e67304cc497de5d05db32529d5"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        13.2,
+        -2.5,
+        0.45
+      ],
+      "hit_object": "vista.far_bank",
+      "hit_part_id": "vista.far_bank",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        13.2,
+        -2.5,
+        1.660881
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.3141593
+      ],
+      "scale": [
+        0.48,
+        0.48,
+        0.48
+      ],
+      "world_matrix": [
+        [
+          0.4565071,
+          -0.1483282,
+          0.0,
+          13.2
+        ],
+        [
+          0.1483282,
+          0.4565071,
+          0.0,
+          -2.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.48,
+          1.660881
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          13.2,
+          -2.5,
+          1.660881
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.3141593
+        ],
+        "scale": [
+          0.48,
+          0.48,
+          0.48
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              13.186345,
+              -2.48037,
+              0.45
+            ],
+            "signed_gap_m": -0.0
+          }
+        ],
+        "max_gap_m": -0.0,
+        "min_gap_m": -0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "vista.planter.front": {
+      "part_id": "vista.planter.front",
+      "source_uid": "2cc2b404d9cd4d3daa70afe5a4f8e2e4",
+      "owner_id": "foliage",
+      "group_id": "entry_accent",
+      "role": "prop",
+      "asset_id": 20002001,
+      "asset_name": "石质花坛2",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-1.blend",
+        "root_name": "石质花坛2",
+        "precision": "unverified",
+        "dependencies": [
+          "0d254d79ae5f90f9fb2748fa22313e2916724f1759a88d93598a1b943b0c2084",
+          "af6793475b2a1e907e324d97505d3c66d82376e2bad7b54fce7555a4499b38ee",
+          "b320bf7274605e8cb50332fc15e44a6a9498c0045296df41c03164af70a087e2"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002001,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "90b163ff95063ce947fc850adcdbcab24e926d6fce91dae11f4028071a48f674"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        -3.65,
+        -3.3,
+        0.0
+      ],
+      "hit_object": "site.quay.paving",
+      "hit_part_id": "site.quay.paving",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        -3.65,
+        -3.3,
+        0.0
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "world_matrix": [
+        [
+          0.88,
+          0.0,
+          0.0,
+          -3.65
+        ],
+        [
+          0.0,
+          0.88,
+          0.0,
+          -3.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.88,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          -3.65,
+          -3.3,
+          0.0
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              -4.079179,
+              -3.729179,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              -4.079179,
+              -2.870822,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              -3.220821,
+              -3.729179,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              -3.220821,
+              -2.870821,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": 0.0,
+        "min_gap_m": 0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "site.streetlamp.dock": {
+      "part_id": "site.streetlamp.dock",
+      "source_uid": "2ef6fc847a1f408c96b9bcd14df60db3",
+      "owner_id": "lighting",
+      "group_id": "entry_accent",
+      "role": "lamp",
+      "asset_id": 20002111,
+      "asset_name": "木质路灯10",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-3.blend",
+        "root_name": "木质路灯10",
+        "precision": "unverified",
+        "dependencies": [
+          "97caf199ce1854d77322d6a3d4f52f0c48af51aa1572e95a7ef4383cdb28e524",
+          "bc9ff0f6865411a32e284dddea34ab22867b90dc759251c7a2ba169d92e45f57",
+          "f5e3a4881ef34a32f5c083b8e674cb1053a9e60b97f558f0d171bf9998f1371c"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002111,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "38daa60b63009bb3ad22e229f2c59318cef32184a41e4803dbee968e12c4b6e4"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        3.75,
+        -3.65,
+        0.0
+      ],
+      "hit_object": "site.quay.paving",
+      "hit_part_id": "site.quay.paving",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        3.75,
+        -3.65,
+        -0.002866
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        -1.5707963
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "world_matrix": [
+        [
+          0.0,
+          0.85,
+          0.0,
+          3.75
+        ],
+        [
+          -0.85,
+          0.0,
+          0.0,
+          -3.65
+        ],
+        [
+          0.0,
+          0.0,
+          0.85,
+          -0.002866
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          3.75,
+          -3.65,
+          -0.002866
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          -1.5707963
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              3.896738,
+              -3.528989,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              3.638658,
+              -3.547314,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              3.654158,
+              -3.751994,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              3.862352,
+              -3.751994,
+              0.0
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": 0.0,
+        "min_gap_m": 0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "prop.dock.crate": {
+      "part_id": "prop.dock.crate",
+      "source_uid": "3034b8cc40ca410880948a24e78a4386",
+      "owner_id": "dressing",
+      "group_id": "dock_cargo",
+      "role": "prop",
+      "asset_id": 20002273,
+      "asset_name": "木箱",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-1.blend",
+        "root_name": "木箱",
+        "precision": "unverified",
+        "dependencies": [
+          "35e9c6c25c2e1033f371da8a9f6fafe1bc0a2b92ce8e817940e5cad60efc2c60",
+          "82dee705fc857258524eef6aff9371cc2c9481cba7e730f2b8ab3272ad2e8755",
+          "abbbbceae1aca4e2b624be7bfd5e59de7896ec06b9fabdf963e18ff15bd10e15"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002273,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "7b31f26eab4df5abfdef67443a1f979025ab7aa7e8bde1fe4c279f908f5251f3"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        5.15,
+        0.72,
+        0.03
+      ],
+      "hit_object": "site.pier.deck",
+      "hit_part_id": "site.pier.deck",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        5.15,
+        0.72,
+        0.029783
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        0.1396263
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ],
+      "world_matrix": [
+        [
+          0.5743555,
+          -0.0807204,
+          0.0,
+          5.15
+        ],
+        [
+          0.0807204,
+          0.5743555,
+          0.0,
+          0.72
+        ],
+        [
+          0.0,
+          0.0,
+          0.58,
+          0.029783
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          5.15,
+          0.72,
+          0.029783
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.1396263
+        ],
+        "scale": [
+          0.58,
+          0.58,
+          0.58
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              4.813545,
+              0.517591,
+              0.031193
+            ],
+            "signed_gap_m": 0.001193
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              4.769648,
+              0.829933,
+              0.031193
+            ],
+            "signed_gap_m": 0.001193
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              4.84714,
+              0.320977,
+              0.032807
+            ],
+            "signed_gap_m": 0.002807
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              4.748897,
+              1.020015,
+              0.032807
+            ],
+            "signed_gap_m": 0.002807
+          },
+          {
+            "foot_index": 4,
+            "world_xyz": [
+              5.044474,
+              0.33964,
+              0.03
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 5,
+            "world_xyz": [
+              4.94372,
+              1.05654,
+              0.03
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 6,
+            "world_xyz": [
+              5.310756,
+              0.377063,
+              0.03
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 7,
+            "world_xyz": [
+              5.210002,
+              1.093963,
+              0.03
+            ],
+            "signed_gap_m": -0.0
+          },
+          {
+            "foot_index": 8,
+            "world_xyz": [
+              5.548767,
+              0.419584,
+              0.032807
+            ],
+            "signed_gap_m": 0.002807
+          },
+          {
+            "foot_index": 9,
+            "world_xyz": [
+              5.450523,
+              1.118623,
+              0.032807
+            ],
+            "signed_gap_m": 0.002807
+          },
+          {
+            "foot_index": 10,
+            "world_xyz": [
+              5.528621,
+              0.622394,
+              0.031193
+            ],
+            "signed_gap_m": 0.001193
+          },
+          {
+            "foot_index": 11,
+            "world_xyz": [
+              5.493379,
+              0.873152,
+              0.031193
+            ],
+            "signed_gap_m": 0.001193
+          }
+        ],
+        "max_gap_m": 0.002807,
+        "min_gap_m": -0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    },
+    "prop.dock.barrel": {
+      "part_id": "prop.dock.barrel",
+      "source_uid": "679bc5a13cff41ac9b406745c53eb148",
+      "owner_id": "dressing",
+      "group_id": "dock_cargo",
+      "role": "prop",
+      "asset_id": 20002780,
+      "asset_name": "木桶",
+      "display_source": {
+        "library": "yuanxing_1.2.7",
+        "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "file": "geometry-0.blend",
+        "root_name": "木桶",
+        "precision": "unverified",
+        "dependencies": [
+          "4019d6e4062cae3bec22fa945d3c6ae90b4055c9707aa5c56320624c6108d567",
+          "45aadcf2ed774960f0c82c50fd960c06178dbf540a0507f54b9110e79ca43780",
+          "c00b02299be249b4ebd35b420ddc3e35506541ad6c7debb62ac6c8d3e92f242f"
+        ]
+      },
+      "template_binding": {
+        "status": "bound",
+        "template_id": 20002780,
+        "exportable": true,
+        "source": "yuanxing_1.2.7",
+        "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+        "asset_revision": "47448c031317623490b6d0515cd39e83e6199f652166f04e8b420f2566db4d73"
+      },
+      "geometry_evidence": "evaluated_mesh",
+      "is_standin": false,
+      "real_mesh_verified": true,
+      "collision_evidence": {
+        "status": "unknown_in_game",
+        "game_collision_verified": false,
+        "catalog_collision_flag": true,
+        "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+      },
+      "min_editable_scope": "whole_native_transform",
+      "mount_mode": "surface_upright",
+      "anchor_world": [
+        5.85,
+        0.76,
+        0.03
+      ],
+      "hit_object": "site.pier.deck",
+      "hit_part_id": "site.pier.deck",
+      "hit_normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "location": [
+        5.85,
+        0.76,
+        0.031818
+      ],
+      "rotation_xyz_rad": [
+        0.0,
+        0.0,
+        -0.2617994
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ],
+      "world_matrix": [
+        [
+          0.5022814,
+          0.1345859,
+          0.0,
+          5.85
+        ],
+        [
+          -0.1345859,
+          0.5022814,
+          0.0,
+          0.76
+        ],
+        [
+          0.0,
+          0.0,
+          0.52,
+          0.031818
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "hand_placed": false,
+      "locked": false,
+      "lock_color": false,
+      "is_support_of": [],
+      "custom_color": null,
+      "contact_report": {
+        "origin": [
+          5.85,
+          0.76,
+          0.031818
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          -0.2617994
+        ],
+        "scale": [
+          0.52,
+          0.52,
+          0.52
+        ],
+        "slope_deg": 0.0,
+        "slope_mode": "upright",
+        "foot_contacts": [
+          {
+            "foot_index": 0,
+            "world_xyz": [
+              5.614018,
+              0.814311,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 1,
+            "world_xyz": [
+              5.624909,
+              0.668985,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 2,
+            "world_xyz": [
+              5.701729,
+              0.937965,
+              0.030001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 3,
+            "world_xyz": [
+              5.715503,
+              0.556239,
+              0.030001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 4,
+            "world_xyz": [
+              5.834119,
+              0.987062,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 5,
+            "world_xyz": [
+              5.977284,
+              0.948701,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 6,
+            "world_xyz": [
+              5.864598,
+              0.51629,
+              0.030001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 7,
+            "world_xyz": [
+              6.067389,
+              0.839987,
+              0.030001
+            ],
+            "signed_gap_m": 1e-06
+          },
+          {
+            "foot_index": 8,
+            "world_xyz": [
+              5.999427,
+              0.568633,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          },
+          {
+            "foot_index": 9,
+            "world_xyz": [
+              6.081522,
+              0.689044,
+              0.03
+            ],
+            "signed_gap_m": 0.0
+          }
+        ],
+        "max_gap_m": 1e-06,
+        "min_gap_m": 0.0,
+        "one_foot_floating": false,
+        "floating_foot_count": 0,
+        "embedded_foot_count": 0,
+        "warnings": []
+      },
+      "replace_history": [],
+      "extra": {}
+    }
+  },
+  "history": [
+    {
+      "revision": 2,
+      "action": "place_hanging_under_beam",
+      "detail": {
+        "part_id": "lamp.beam.L",
+        "asset_id": 20002018
+      }
+    },
+    {
+      "revision": 3,
+      "action": "place_hanging_under_beam",
+      "detail": {
+        "part_id": "lamp.beam.R",
+        "asset_id": 20002018
+      }
+    },
+    {
+      "revision": 4,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "seat.bench.main",
+        "asset_id": 20003286,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 5,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "table.tea.side",
+        "asset_id": 20003251,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 6,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "rack.display",
+        "asset_id": 20003338,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 7,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "vista.maple.tree",
+        "asset_id": 20001199,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 8,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "vista.shrub.edge",
+        "asset_id": 20002359,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 9,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "vista.far_bamboo",
+        "asset_id": 20001003,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 10,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "vista.planter.front",
+        "asset_id": 20002001,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 11,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "site.streetlamp.dock",
+        "asset_id": 20002111,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 12,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "prop.dock.crate",
+        "asset_id": 20002273,
+        "slope_mode": "upright"
+      }
+    },
+    {
+      "revision": 13,
+      "action": "place_on_surface",
+      "detail": {
+        "part_id": "prop.dock.barrel",
+        "asset_id": 20002780,
+        "slope_mode": "upright"
+      }
+    }
+  ]
+}

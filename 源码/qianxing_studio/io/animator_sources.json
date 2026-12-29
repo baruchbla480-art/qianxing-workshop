@@ -1,0 +1,18 @@
+{
+  "js/gia/gia-file.js": "1014f2fd7dcddb0eb673fb874d3d7bbd01ed5d05ef7e5bec4b9a4f197915bcde",
+  "js/gia/protobuf.js": "3ed10d730f07f830e4f160a2cbd0f165f32df68b915216af6a91da195812a152",
+  "js/core/math.js": "0eb5365d2ed6fd6dce17498fdd9dfc003158b995e6ad96af842f51c3e272e50f",
+  "js/anim/evaluate.js": "dc1ec64c015b3199b1e0f7e6a797ffff13be2f528e884524a0e3375930005de4",
+  "js/anim/ik.js": "0fe313e66b771e319af6b4844f6557c8b397b360dbfbde6ea1fa0c83424034c9",
+  "js/scene/scene.js": "d3e9dd273776a5b9590673ac77de0640d846ae5a69ed67a1dfe4e9cdf549745e",
+  "js/anim/clips.js": "6328f25f96691ca8d2949a713492a1cfbd72d00642af04a76a30e3dfd7793a46",
+  "js/anim/curves.js": "3ae42f11840a30e4c237621405a631081e0e34336bba9f5fd41bcd3bc3379226",
+  "js/gia/gia-import.js": "be639c98db267859c40fd1f532fd0bc8b2a31abdc8563c7c773703cafba1ba8a",
+  "js/gia/node-graph.js": "dcbe096f077bcaf0e0b5bf06accd9df0ca72c7a602dc26effcb8891559ab6fe7",
+  "js/gia/motion-device.js": "a23e798a39e3d885b669121c19b92b052d17f39da1a30e427ec2d9a8375f1db9",
+  "js/gia/gia-export.js": "74e719c2f4179d092d11bee69079a8309a9cfdaf3f14e588e94c5714429b8ed2",
+  "js/anim/path-compress.js": "7ff351ada1df2d6db05c101ccf119dbb0cf392ae5a0518ca478bdbcbf423f7d5",
+  "js/anim/bake.js": "f5dbbc2ca32a50afa344ae5a642b4c078c283c2979cacf737ca93f80c0f7763b",
+  "js/gia/guids.js": "16f93959e9b88299fb2c7c4f2fd85e6395497b5b41bb35ddab88b651d3f8c164",
+  "package.json": "266b30e200309341f1e9ffe129e871f141b394551f9f1db6b412889f4334ab9b"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "coordinate_system": {
+    "handedness": "right",
+    "x": "right",
+    "y": "up",
+    "z": "depth"
+  },
+  "allowed_template_ids": [
+    10009001,
+    10009002,
+    10009003,
+    10009004,
+    10009005,
+    10009006,
+    10009007,
+    10009008,
+    10009009,
+    10009010,
+    10009011
+  ],
+  "representation_mode": "adaptive_primitives",
+  "numeric_policy": "continuous_float",
+  "quantization_step": null,
+  "fixed_decimal_places": null,
+  "component_budget_max": null,
+  "wireframe_policy": {
+    "scale_effect": "frame_dimensions_only",
+    "thickness_scales_with_object": false,
+    "thickness_value": null,
+    "thickness_status": "unmeasured",
+    "flattening_scale": "positive_nonzero",
+    "selection": "prefer_single_native_frame_when_suitable",
+    "preview_mode": "uncalibrated_screen_space_stroke"
+  }
+}

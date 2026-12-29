@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GPT2GIA Prompt 技术契约",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "coordinate_system",
+    "allowed_template_ids",
+    "representation_mode",
+    "numeric_policy",
+    "quantization_step",
+    "fixed_decimal_places",
+    "component_budget_max"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "coordinate_system": {
+      "const": {
+        "handedness": "right",
+        "x": "right",
+        "y": "up",
+        "z": "depth"
+      }
+    },
+    "allowed_template_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          10009001,
+          10009002,
+          10009003,
+          10009004,
+          10009005,
+          10009006,
+          10009007,
+          10009008,
+          10009009,
+          10009010,
+          10009011
+        ]
+      }
+    },
+    "representation_mode": {
+      "enum": [
+        "adaptive_primitives",
+        "restricted_primitives",
+        "cuboid_only",
+        "voxel_pixel"
+      ]
+    },
+    "numeric_policy": {
+      "const": "continuous_float"
+    },
+    "quantization_step": {
+      "type": "null"
+    },
+    "fixed_decimal_places": {
+      "type": "null"
+    },
+    "component_budget_max": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "wireframe_policy": {
+      "description": "v2.4.0 新建或修订的允许线框任务必须携带；省略仅用于兼容旧已确认契约。数值厚度尚未标定。",
+      "const": {
+        "scale_effect": "frame_dimensions_only",
+        "thickness_scales_with_object": false,
+        "thickness_value": null,
+        "thickness_status": "unmeasured",
+        "flattening_scale": "positive_nonzero",
+        "selection": "prefer_single_native_frame_when_suitable",
+        "preview_mode": "uncalibrated_screen_space_stroke"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "representation_mode": {
+            "enum": [
+              "cuboid_only",
+              "voxel_pixel"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "allowed_template_ids": {
+            "const": [
+              10009001
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "representation_mode": {
+            "const": "adaptive_primitives"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "allowed_template_ids": {
+            "minItems": 11,
+            "maxItems": 11
+          }
+        }
+      }
+    }
+  ]
+}

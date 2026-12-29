@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPT2GIA 元件档案预览</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong id="project-name">GPT2GIA</strong>
+    <span id="scene-stats">正在载入元件档案…</span>
+    <nav>
+      <button data-view="perspective">透视</button>
+      <button data-view="front">正面</button>
+      <button data-view="right">右侧</button>
+      <button data-view="back">背面</button>
+      <button data-view="top_or_isometric">俯视</button>
+      <button id="debug-toggle">边界</button>
+    </nav>
+  </header>
+  <main>
+    <canvas id="viewport" aria-label="三维元件档案预览"></canvas>
+    <aside id="legend"></aside>
+  </main>
+  <script src="scene_data.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

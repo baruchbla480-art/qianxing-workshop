@@ -1,0 +1,183 @@
+{
+  "schema_version": "2.2.0",
+  "groups": [
+    {
+      "group_id": "hull",
+      "label": "主船体",
+      "geometry_role": "volume",
+      "closure": "closed",
+      "continuity": "continuous",
+      "attachment": "connected",
+      "allowed_template_ids": [
+        10009002,
+        10009005,
+        10009009
+      ],
+      "primitive_priority": [
+        10009002,
+        10009009,
+        10009005
+      ],
+      "primitive_priority_notes": "球体优先建立连续圆润体量，圆锥负责鼻端收束，五棱柱只用于尾段折面。",
+      "primitive_budget": {
+        "min": 3,
+        "max": 12
+      },
+      "notes": "使用椭球主体、渐缩鼻端与折面尾段形成连续主轮廓。"
+    },
+    {
+      "group_id": "cockpit",
+      "label": "座舱",
+      "geometry_role": "detail",
+      "closure": "closed",
+      "continuity": "continuous",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009002
+      ],
+      "primitive_priority": [
+        10009002
+      ],
+      "primitive_priority_notes": "座舱需要连续椭球轮廓。",
+      "primitive_budget": {
+        "min": 1,
+        "max": 5
+      }
+    },
+    {
+      "group_id": "wings",
+      "label": "翼面",
+      "geometry_role": "surface",
+      "closure": "open",
+      "continuity": "segmented",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009003,
+        10009004
+      ],
+      "primitive_priority": [
+        10009004,
+        10009003
+      ],
+      "primitive_priority_notes": "三棱柱优先提供翼面厚度与斜边，平面只补充表面色区。",
+      "primitive_budget": {
+        "min": 4,
+        "max": 12
+      }
+    },
+    {
+      "group_id": "engines",
+      "label": "推进器",
+      "geometry_role": "volume",
+      "closure": "closed",
+      "continuity": "segmented",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009008,
+        10009009
+      ],
+      "primitive_priority": [
+        10009008,
+        10009009
+      ],
+      "primitive_priority_notes": "圆柱优先表达等截面发动机，圆锥只用于喷口渐缩。",
+      "primitive_budget": {
+        "min": 4,
+        "max": 12
+      }
+    },
+    {
+      "group_id": "tail",
+      "label": "尾翼与尾框",
+      "geometry_role": "connector",
+      "closure": "not_applicable",
+      "continuity": "segmented",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009006,
+        10009010
+      ],
+      "primitive_priority": [
+        10009006,
+        10009010
+      ],
+      "primitive_priority_notes": "三棱锥优先表达尾翼尖角，线框长方体仅用于设计本身的尾部护框。",
+      "primitive_budget": {
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "group_id": "frames",
+      "label": "发动机护环",
+      "geometry_role": "frame",
+      "closure": "open",
+      "continuity": "independent",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009011
+      ],
+      "primitive_priority": [
+        10009011
+      ],
+      "primitive_priority_notes": "发动机护环的设计意图就是圆柱线框。",
+      "primitive_budget": {
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "group_id": "landing",
+      "label": "起落结构",
+      "geometry_role": "connector",
+      "closure": "not_applicable",
+      "continuity": "segmented",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009001,
+        10009007
+      ],
+      "primitive_priority": [
+        10009001,
+        10009007
+      ],
+      "primitive_priority_notes": "长方体优先表达承重滑轨，五棱锥只用于落地垫的渐缩接触面。",
+      "primitive_budget": {
+        "min": 4,
+        "max": 10
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "attaches_to",
+      "from_group": "cockpit",
+      "to_group": "hull"
+    },
+    {
+      "type": "attaches_to",
+      "from_group": "wings",
+      "to_group": "hull"
+    },
+    {
+      "type": "attaches_to",
+      "from_group": "engines",
+      "to_group": "hull"
+    },
+    {
+      "type": "attaches_to",
+      "from_group": "tail",
+      "to_group": "hull"
+    },
+    {
+      "type": "covers",
+      "from_group": "frames",
+      "to_group": "engines"
+    },
+    {
+      "type": "supports",
+      "from_group": "landing",
+      "to_group": "hull"
+    }
+  ]
+}

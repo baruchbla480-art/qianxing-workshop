@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.2.0",
+  "profile": "generic",
+  "template": "generic_object",
+  "status": "planned",
+  "root_node_id": "environment_system",
+  "nodes": [
+    {
+      "node_id": "environment_system",
+      "parent_node_id": null,
+      "label": "分层环境场景",
+      "level": "system",
+      "group_ids": [],
+      "function": "组织前景引导、中景主体与远景天际线。",
+      "mechanical_role": "not_applicable",
+      "visibility": "external",
+      "motion": "static",
+      "removable": false,
+      "split_evidence": [
+        "functional_boundary"
+      ]
+    },
+    {
+      "node_id": "foreground_module",
+      "parent_node_id": "environment_system",
+      "label": "前景模块",
+      "level": "module",
+      "group_ids": [
+        "foreground_rocks",
+        "path_lanterns"
+      ],
+      "function": "框景、路径引导与尺度参照。",
+      "mechanical_role": "not_applicable",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "silhouette_break"
+      ]
+    },
+    {
+      "node_id": "midground_module",
+      "parent_node_id": "environment_system",
+      "label": "中景主体模块",
+      "level": "module",
+      "group_ids": [
+        "mid_pavilion",
+        "signage"
+      ],
+      "function": "承载主要建筑与可读入口文字。",
+      "mechanical_role": "not_applicable",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "interface_boundary"
+      ]
+    },
+    {
+      "node_id": "background_module",
+      "parent_node_id": "environment_system",
+      "label": "远景模块",
+      "level": "module",
+      "group_ids": [
+        "background_peaks"
+      ],
+      "function": "形成天际线与尺度背景。",
+      "mechanical_role": "not_applicable",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "silhouette_break"
+      ]
+    }
+  ],
+  "interfaces": []
+}

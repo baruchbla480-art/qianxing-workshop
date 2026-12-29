@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>千星工坊 · 图案帧</title><style>
+body{color:#ecf2fb;background:#18232d;font:16px system-ui;margin:5vh auto;width:min(89vw,890px)}
+main{padding:20px;text-align:center;background:#253440;border-radius:12px}canvas{image-rendering:pixelated;background:repeating-conic-gradient(#42525f 0 25%,#33424e 0 50%) 0/24px 24px}
+button,select{font:inherit;color:inherit;background:#384d5f;padding:9px 13px;border:0;border-radius:6px;margin:2px;cursor:pointer}
+#play{background:#9ce2c0;color:#122820}input[type=range]{width:100%;accent-color:#9ce2c0}
+output{float:right}h1{font-size:24px}p{color:#b1c3d2}</style>
+<h1>图案帧 <output id="label"></output></h1><main><canvas id="c"></canvas></main>
+<p><input id="bar" type="range" min="0" value="0"></p>
+<button id="play">播放</button><button id="reset">重播</button><button id="prev">上一帧</button><button id="next">下一帧</button>
+<select id="speed" aria-label="倍速"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option><option value="2">2 倍</option><option value="4">4 倍</option></select>
+<label><input id="grid" type="checkbox">网格</label><p>显示拆帧后的像素、支点和节奏。游戏里的拼件与播放效果另验。</p>
+<script>
+const plan=@@PLAN@@,clip=plan.animations[0],img=new Image(),el=id=>document.getElementById(id);
+const canvas=el('c'),ctx=canvas.getContext('2d'),bar=el('bar');
+bar.max=clip.frames.length-1;
+let i=0,run=false,t=0;
+function show(){
+ const index=clip.frames[i],frame=plan.frames[index],[x,y,w,h]=frame.crop;
+ const k=Math.min(820/w,450/h,50);
+ canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
+ canvas.style.maxWidth='100%';
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(img,x,y,w,h,0,0,canvas.width,canvas.height);
+ if(el('grid').checked&&k>=4){
+  ctx.fillStyle='#ffffff55';
+  for(let n=0;n<w;n++)ctx.fillRect(Math.round(k*n),0,1,canvas.height);
+  for(let n=0;n<h;n++)ctx.fillRect(0,Math.round(k*n),canvas.width,1)
+ }
+ const [px,py]=frame.pivot;
+ ctx.strokeStyle='#ffb454';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px*k,py*k,5,0,Math.PI*2);ctx.stroke();
+ bar.value=i;el('label').textContent='原帧 '+(index+1)+'　'+(i+1)+' / '+clip.frames.length;
+}
+function toggle(on){run=on;t=performance.now();el('play').textContent=on?'暂停':'播放'}
+function seek(n){toggle(false);i=Math.max(0,Math.min(+bar.max,n));show()}
+el('grid').onchange=show;el('play').onclick=()=>{if(!run&&i==bar.max)seek(0);toggle(!run)};
+el('prev').onclick=()=>seek(i-1);el('next').onclick=()=>seek(i+1);bar.oninput=()=>seek(+bar.value);
+el('reset').onclick=()=>{seek(0);toggle(true)};
+function advance(now){
+ if(run){
+  const step=1000*clip.seconds/+el('speed').value;
+  const n=Math.floor((now-t)/step);
+  if(n>0){t+=n*step;i+=n;if(i>bar.max&&!clip.loop){i=+bar.max;toggle(false)}else i%=clip.frames.length;show()}
+ }
+ requestAnimationFrame(advance)
+}
+img.onload=()=>{show();requestAnimationFrame(advance)};img.src='data:image/png;base64,@@PNG@@';
+</script></html>

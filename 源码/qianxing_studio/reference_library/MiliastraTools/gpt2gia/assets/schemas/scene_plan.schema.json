@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gpt2gia/scene_plan.schema.json",
+  "title": "GPT2GIA Scene Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scene_scope",
+    "coordinate_plan",
+    "camera_plan",
+    "repeat_policy",
+    "surface_content_policy"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.2.0"},
+    "scene_scope": {"enum": ["single_object", "multi_object", "environment"]},
+    "coordinate_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planning_status",
+        "world_origin",
+        "ground_y",
+        "scene_bounds",
+        "scale_reference",
+        "anchors",
+        "zones"
+      ],
+      "properties": {
+        "planning_status": {"enum": ["pending", "planned"]},
+        "world_origin": {"$ref": "#/$defs/vector3"},
+        "ground_y": {"type": ["number", "null"]},
+        "scene_bounds": {"$ref": "#/$defs/bounds3"},
+        "scale_reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "value", "unit", "basis"],
+          "properties": {
+            "kind": {"enum": ["known_dimension", "human_height", "user_unit", "reference_inferred", "arbitrary"]},
+            "value": {"type": "number", "exclusiveMinimum": 0},
+            "unit": {"const": "meter"},
+            "basis": {"type": "string", "minLength": 1}
+          }
+        },
+        "anchors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["anchor_id", "position", "purpose", "group_ids"],
+            "properties": {
+              "anchor_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "position": {"$ref": "#/$defs/vector3"},
+              "purpose": {"type": "string", "minLength": 1},
+              "group_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+              }
+            }
+          }
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["zone_id", "bounds", "purpose", "group_ids"],
+            "properties": {
+              "zone_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "bounds": {"$ref": "#/$defs/bounds3"},
+              "purpose": {"type": "string", "minLength": 1},
+              "group_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "camera_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "target", "fov_degrees", "depth_layers"],
+      "properties": {
+        "position": {"$ref": "#/$defs/vector3"},
+        "target": {"$ref": "#/$defs/vector3"},
+        "fov_degrees": {"type": "number", "exclusiveMinimum": 1, "exclusiveMaximum": 179},
+        "depth_layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "layer_id",
+              "order",
+              "distance_range",
+              "group_ids",
+              "purpose",
+              "detail_level",
+              "target_screen_fraction",
+              "occlusion_policy"
+            ],
+            "properties": {
+              "layer_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "order": {"type": "integer", "minimum": 0},
+              "distance_range": {"$ref": "#/$defs/nonnegativeRange"},
+              "group_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+              },
+              "purpose": {"enum": ["framing", "primary_subject", "context", "horizon", "transition"]},
+              "detail_level": {"enum": ["high", "medium", "low", "silhouette_only"]},
+              "target_screen_fraction": {"$ref": "#/$defs/unitRange"},
+              "occlusion_policy": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "repeat_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "sets"],
+      "properties": {
+        "status": {"enum": ["not_present", "planned"]},
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "repeat_id",
+              "prototype_instance_id",
+              "placement_mode",
+              "topology_policy",
+              "spacing",
+              "variation",
+              "invariants",
+              "instances"
+            ],
+            "properties": {
+              "repeat_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "prototype_instance_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "placement_mode": {"enum": ["linear", "grid", "radial", "path", "scatter", "explicit"]},
+              "topology_policy": {"enum": ["shared", "variant"]},
+              "spacing": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["minimum", "rhythm"],
+                "properties": {
+                  "minimum": {"type": "number", "minimum": 0},
+                  "rhythm": {"type": "string", "minLength": 1}
+                }
+              },
+              "variation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "seed",
+                  "position_jitter",
+                  "rotation_jitter",
+                  "uniform_scale_range",
+                  "color_policy"
+                ],
+                "properties": {
+                  "seed": {"type": "integer"},
+                  "position_jitter": {"$ref": "#/$defs/nonnegativeVector3"},
+                  "rotation_jitter": {"$ref": "#/$defs/nonnegativeVector3"},
+                  "uniform_scale_range": {"$ref": "#/$defs/positiveRange"},
+                  "color_policy": {"enum": ["fixed", "palette", "controlled_shift"]}
+                }
+              },
+              "invariants": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {"type": "string", "minLength": 1}
+              },
+              "instances": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["instance_id", "member_component_ids"],
+                  "properties": {
+                    "instance_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+                    "member_component_ids": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "surface_content_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "items"],
+      "properties": {
+        "status": {"enum": ["not_present", "planned"]},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "content_id",
+              "host_group_id",
+              "content_type",
+              "source_semantics",
+              "salience",
+              "readability",
+              "strategy",
+              "component_budget",
+              "target_component_ids",
+              "reason"
+            ],
+            "properties": {
+              "content_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "host_group_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "content_type": {"enum": ["literal_text", "symbol", "image_texture", "pattern", "color_region"]},
+              "source_semantics": {"type": "string", "minLength": 1},
+              "salience": {"enum": ["critical", "high", "medium", "low"]},
+              "readability": {"enum": ["readable", "recognizable", "decorative", "not_visible"]},
+              "strategy": {"enum": ["primitive_geometry", "color_block_geometry", "simplified_symbol", "dominant_color_plane", "omit"]},
+              "component_budget": {"type": "integer", "minimum": 0},
+              "target_component_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+              },
+              "reason": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "nonnegativeVector3": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number", "minimum": 0},
+        {"type": "number", "minimum": 0},
+        {"type": "number", "minimum": 0}
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bounds3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": {"$ref": "#/$defs/vector3"},
+        "max": {"$ref": "#/$defs/vector3"}
+      }
+    },
+    "nonnegativeRange": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number", "minimum": 0},
+        {"type": "number", "exclusiveMinimum": 0}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "positiveRange": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number", "exclusiveMinimum": 0},
+        {"type": "number", "exclusiveMinimum": 0}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "unitRange": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "number", "minimum": 0, "maximum": 1},
+        {"type": "number", "minimum": 0, "maximum": 1}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

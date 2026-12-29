@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gpt2gia/style_profile.schema.json",
+  "title": "GPT2GIA Low-poly Style Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "style_mode",
+    "shape_language",
+    "surface_language",
+    "budgets",
+    "depth_lod",
+    "group_overrides",
+    "forbidden_patterns"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.2.0"},
+    "status": {"enum": ["pending", "planned"]},
+    "style_mode": {"enum": ["low_poly", "blockbench_ysm", "stylized_primitive", "custom"]},
+    "shape_language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "silhouette_first",
+        "large_planes_first",
+        "curve_treatment",
+        "symmetry_policy",
+        "detail_policy"
+      ],
+      "properties": {
+        "silhouette_first": {"const": true},
+        "large_planes_first": {"const": true},
+        "curve_treatment": {"enum": ["native_primitive", "faceted", "mixed"]},
+        "symmetry_policy": {"enum": ["strict", "mostly_symmetric", "intentional_asymmetry"]},
+        "detail_policy": {"enum": ["functional_only", "identity_features", "controlled_decorative"]}
+      }
+    },
+    "surface_language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color_mode", "palette_max_colors", "allow_noise", "allow_pixel_sampling"],
+      "properties": {
+        "color_mode": {"enum": ["flat_palette", "flat_palette_with_value_steps"]},
+        "palette_max_colors": {"type": "integer", "minimum": 1},
+        "allow_noise": {"const": false},
+        "allow_pixel_sampling": {"const": false}
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_component_max",
+        "primary_structure_fraction_min",
+        "detail_component_fraction_max",
+        "silhouette_tolerance_fraction",
+        "minimum_projected_feature_fraction"
+      ],
+      "properties": {
+        "total_component_max": {"type": "integer", "minimum": 1},
+        "primary_structure_fraction_min": {"type": "number", "minimum": 0, "maximum": 1},
+        "detail_component_fraction_max": {"type": "number", "minimum": 0, "maximum": 1},
+        "silhouette_tolerance_fraction": {"type": "number", "minimum": 0, "maximum": 0.25},
+        "minimum_projected_feature_fraction": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "depth_lod": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer_id",
+          "max_components_per_group",
+          "max_colors_per_group",
+          "allow_micro_detail"
+        ],
+        "properties": {
+          "layer_id": {"$ref": "#/$defs/id"},
+          "max_components_per_group": {"type": "integer", "minimum": 1},
+          "max_colors_per_group": {"type": "integer", "minimum": 1},
+          "allow_micro_detail": {"type": "boolean"}
+        }
+      }
+    },
+    "group_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group_id",
+          "role",
+          "component_max",
+          "color_max",
+          "must_affect_silhouette",
+          "reason"
+        ],
+        "properties": {
+          "group_id": {"$ref": "#/$defs/id"},
+          "role": {"enum": ["primary", "secondary", "connector", "detail"]},
+          "component_max": {"type": "integer", "minimum": 1},
+          "color_max": {"type": "integer", "minimum": 1},
+          "must_affect_silhouette": {"type": "boolean"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "forbidden_patterns": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "uniform_micro_tiles",
+          "pixel_noise",
+          "unjustified_subdivision",
+          "hidden_detail",
+          "duplicate_symmetry_without_instance_rule",
+          "smooth_curve_sampled_by_cuboids"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"}
+  }
+}

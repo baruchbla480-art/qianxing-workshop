@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐渡口 · 构件试拼</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:#f8f6ef;color:#173c40;display:flex;flex-direction:column;font:14px "Microsoft YaHei",sans-serif}
+header,footer,nav,aside,.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}header,footer{padding:12px 16px}footer{justify-content:space-between}aside{padding:9px 16px;background:#e8eee9;justify-content:space-between}b{font:700 22px serif;letter-spacing:2px;margin-right:12px}button{border:1px solid #c4d4ce;background:#fffef9;color:#103f43;padding:8px 13px;border-radius:8px;font:inherit;cursor:pointer}button:hover{border-color:#267266}button[aria-pressed=true]{color:white;background:#155955;border-color:#155955}button:disabled{opacity:.42;cursor:default}
+main{position:relative;min-height:180px;flex:1;background:radial-gradient(ellipse at 53% 47%,#f4f4de,#c8dfda 67%,#a7cbc9)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#wait{position:absolute;inset:45% 10% auto;text-align:center}#count{font-weight:600;font-variant-numeric:tabular-nums}#part{overflow-wrap:anywhere}#cost{margin-left:auto;font-size:13px}#tip{font-size:12px;color:#43665e}#change{border-color:#b98942;background:#fff5da;color:#61481c}#change[aria-pressed=true]{background:#956020;color:white}
+@media(max-width:610px){header,footer,aside{padding:8px 9px}body,button{font-size:12px}b{font-size:16px;margin-right:0}button{padding:7px 9px}#cost{font-size:12px}header,footer,nav,.row{gap:5px}#part{width:100%}}
+</style>
+<header><b>构件试拼</b><nav><button id="window" data-k="拱窗">拱窗</button><button id="bridge" data-k="步桥">步桥</button><button id="gear" data-k="齿轮">齿轮</button><button id="reel" data-k="绞盘">绞盘</button><button id="chair" data-k="斜背椅">斜背椅</button><button id="desk" data-k="站桌">站桌</button><button id="boat" data-k="雪松舟">雪松舟</button><button id="bath" data-k="卷边浴缸">卷边浴缸</button></nav><span id="cost">千星静态包 · 本地回读</span></header>
+<main><canvas id="stage"></canvas><button id="pin" hidden></button><div id="wait">正在核对构件…</div></main>
+<aside><span id="desc"></span><span id="count"></span></aside>
+<footer><div class="row"><button id="change">加宽 68 厘米</button><button id="diag">对角拆分</button><button id="joint" hidden>抽榫</button><button id="whole" hidden>回到整件</button><button id="pieces">分件色</button><button id="face">正看</button><button id="reset">复位</button><button id="undo">撤销</button></div>
+<span id="part"></span><span id="tip">拖动旋转，滚轮缩放。点零件看实物编号。只预演，游戏未验。</span></footer>
+<script id="data" type="application/octet-stream">__DATA__</script><script>
+__VIEW__
+let work='拱窗',piece=false,joint=0,stack=[],grab=null
+const base=()=>({'加宽窗':'拱窗','改齿':'齿轮','加宽椅':'斜背椅','宽舱':'雪松舟'})[work]||work.replace(/(对角|逐孔)拆分$/,'')
+const entry=()=>book.entries[work]
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v))
+function fit(front=false){
+ const {center,span}=entry(),a=cv.clientWidth/cv.clientHeight
+ if(joint){
+   const desk=work==='站桌'
+   const pins=entry().parts.filter(r=>r.i.startsWith(desk?'tab.LF.rest.':'leg.FR.head.'))
+   const points=pins.flatMap(r=>geometry(book,r)[0].map(v=>instance(r.m,v)))
+   const target=[0,1,2].map(j=>{const a=points.map(p=>p[j]);return (Math.min(...a)+Math.max(...a))/2})
+   pose={target,
+    r:desk?.46:.19,yaw:desk?-1.22:(front?1.5:.095),pitch:desk?.23:.065,fov:39,ortho:0}
+   pose.r*=Math.max(1,.78/a);request();return
+ }
+ const top=['雪松舟','绞盘','卷边浴缸'].includes(base())
+ const y=work==='步桥'?.84:work==='绞盘'?-.68:work==='卷边浴缸'?-.08:.38, p=top?.58:work==='步桥'?.31:.19
+ pose={target:center,r:Math.max(...span)*2,yaw:front?(work==='步桥'?Math.PI*24/180:0):y,pitch:front?(top?Math.PI/2:0):p,fov:39,ortho:0}
+ // 从每个实际角点反推取景距离。绞盘的摇柄和下盘不在同一深度。
+ const cam=makeCam(a)
+ let size=0
+ for(const r of option.parts)for(const v of geometry(book,r)[0]){
+   const q=sub(instance(r.m,v),center),extent=Math.max(Math.abs(dot(q,cam.r))/a,Math.abs(dot(q,cam.u)))
+   size=Math.max(size,front?2.36*extent:cam.y*extent*1.19-dot(q,cam.f))
+ }
+ if(front)pose.ortho=size
+ else pose.r=size
+ request()
+}
+function update(refit){
+ const e=entry(),root=base(),has=['拱窗','齿轮','斜背椅'].includes(root),large=['加宽窗','改齿','加宽椅'].includes(work)
+ const colors=['AE5940','347671','D1A053','717994','508D9E','965D72','C4AC77']
+ selected=[];$('#part').textContent=''
+ const [block,pinKey]=work==='站桌'?['stand.L.F.','tab.LF.rest.']:['leg.FR.head.','pin.FR.']
+ const visible=joint?e.parts.filter(r=>r.i.startsWith(block)||joint===2&&r.i.startsWith(pinKey)):e.parts
+ option={parts:visible.map((r,j)=>piece?{...r,c:colors[(j*3+Math.floor(j/7))%7]}:r)}
+ loadGeometry()
+ all('[data-k]').forEach(b=>pressed(b,b.dataset.k===root))
+ $('#change').hidden=$('#diag').hidden=!has||!!joint
+ $('#change').textContent=root==='斜背椅'?(large?'回到原椅':'加宽 12 厘米'):root==='齿轮'?(large?'回到 19 齿':'改成 23 齿'):(large?'回到原窗':'加宽 68 厘米')
+ $('#diag').textContent=root==='斜背椅'?(work.endsWith('拆分')?'换回分层':'逐孔拆分'):(work.endsWith('拆分')?'换回直芯':'对角拆分')
+ $('#joint').hidden=!['斜背椅','站桌'].includes(root)
+ $('#joint').textContent=joint===1?'插回榫头':'抽榫'
+ $('#whole').hidden=!joint;$('#face').hidden=!!joint&&work==='站桌'
+ if(root==='雪松舟'){
+   $('#change').hidden=false
+   $('#change').textContent=work==='宽舱'?'回到原舟':'换宽舱'
+ }
+ $('#diag').disabled=large
+ $('#face').textContent=joint?'侧看':work==='绞盘'?'俯看轴孔':['雪松舟','卷边浴缸'].includes(root)?'俯看':'正看'
+ pressed($('#change'),large||work==='宽舱');pressed($('#pieces'),piece);pressed($('#diag'),work.endsWith('拆分'))
+ $('#undo').disabled=!stack.length
+ $('#desc').textContent=joint?'接头局部 · '+(joint===1?'抽出':'插回')+' · 用量按整件计':e.desc
+ $('#count').textContent=e.source+' 源件 → '+e.parts.length+' 件装饰 · '+e.groups+' 组合'
+ if(refit)fit()
+ render()
+}
+function switchTo(k,seg=piece,detail=0){
+ if(work===k&&seg===piece&&detail===joint)return
+ stack.push({work,piece,joint,pose:structuredClone(pose)})
+ const prev=base(),reframe=!!joint!==!!detail
+ work=k;piece=seg;joint=detail
+ update(reframe||prev!==base()||prev==='齿轮'&&(work==='改齿'||stack.at(-1).work==='改齿'))
+}
+all('[data-k]').forEach(b=>b.onclick=()=>switchTo(b.dataset.k))
+$('#pieces').onclick=()=>switchTo(work,!piece,joint)
+$('#joint').onclick=()=>switchTo(work,piece,joint===1?2:1)
+$('#whole').onclick=()=>switchTo(work)
+$('#diag').onclick=()=>switchTo(work===base()?base()+(work==='斜背椅'?'逐孔拆分':'对角拆分'):base())
+$('#change').onclick=()=>switchTo(['加宽椅','加宽窗','改齿','宽舱'].includes(work)?base():({'拱窗':'加宽窗','齿轮':'改齿','斜背椅':'加宽椅','雪松舟':'宽舱'})[base()])
+$('#undo').onclick=()=>{if(stack.length){({work,piece,joint,pose}=stack.pop());update(false)}}
+$('#reset').onclick=()=>fit();$('#face').onclick=()=>fit(true)
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,pose.yaw,pose.pitch]}
+cv.onpointermove=e=>{if(grab){pose.yaw=grab[2]+(grab[0]-e.clientX)*.009;pose.pitch=clamp(grab[3]+(e.clientY-grab[1])*.009,-1.57,1.57);request()}}
+cv.onpointercancel=()=>{grab=null}
+cv.onpointerup=e=>{
+ if(!grab)return
+ const drag=Math.hypot(e.clientX-grab[0],e.clientY-grab[1]);grab=null
+ if(drag>4)return
+ const rect=cv.getBoundingClientRect(),q=hit(e.clientX-rect.left,e.clientY-rect.top)
+ selected=q?[q.j]:[]
+ const r=q&&option.parts[q.j]
+ $('#part').textContent=r?r.l+' · '+(r.from_id||r.i)+' · 装饰 '+r.gia:''
+ request()
+}
+cv.onwheel=e=>{e.preventDefault();const k=pose.ortho?'ortho':'r';pose[k]=clamp(pose[k]*Math.exp(e.deltaY*.001),.18,65);request()}
+window.onresize=()=>{if(!loading)fit()}
+;(async()=>{
+ const t=Uint8Array.from(atob($('#data').textContent),c=>c.charCodeAt(0))
+ if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',t)),x=>x.toString(16).padStart(2,'0')).join('')!=='__SHA__')throw Error('数据混版')
+ book=JSON.parse(await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
+ engine=await initGL();state={n:3};showPin=false;loading=false;update(true);$('#wait').hidden=true
+ new ResizeObserver(()=>request()).observe(cv)
+ document.body.dataset.ready='1'
+})().catch(e=>{$('#wait').textContent='打开失败 '+e.message;console.error(e)})
+</script></html>

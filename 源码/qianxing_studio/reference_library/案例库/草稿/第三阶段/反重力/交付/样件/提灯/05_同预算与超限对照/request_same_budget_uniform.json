@@ -1,0 +1,35 @@
+{
+  "schema": "stage3.request.v1",
+  "project_id": "stage3_lantern_uniform_baseline",
+  "lineage_id": "lantern_uni_01",
+  "revision": 1,
+  "export_name": "提灯_同预算整件体素基线",
+  "mode": "grouped",
+  "max_per_host": 999,
+  "budget": 272,
+  "parts": [
+    {
+      "owner_id": "whole_lantern",
+      "part_id": "whole_lantern_01",
+      "name": "整件提灯",
+      "kind": "mesh",
+      "glb": "../01_原稿/lantern_source_original.glb",
+      "appearance": {
+        "opacity": 100.0,
+        "blend_mode": 6700
+      },
+      "collision": {
+        "is_active": true,
+        "penetrable": false
+      },
+      "protected": false,
+      "convert_options": {
+        "mode": "voxel",
+        "voxel_surface": "boxes",
+        "voxel_res": 18,
+        "color_tolerance": 25,
+        "safe_merge_color_tolerance": 0
+      }
+    }
+  ]
+}

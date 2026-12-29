@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.2.0",
+  "allowed_template_ids": [
+    10009001,
+    10009002,
+    10009003,
+    10009004,
+    10009005,
+    10009006,
+    10009007,
+    10009008,
+    10009009,
+    10009010,
+    10009011
+  ],
+  "representation_mode": "adaptive_primitives",
+  "style_mode": "low_poly",
+  "transform_contract": {
+    "origin": "geometric_center",
+    "units": "meter",
+    "rotation_unit": "degree",
+    "rotation_order": "intrinsic_xyz",
+    "transform_order": "scale_rotate_translate"
+  },
+  "validation": {
+    "connection_tolerance_ratio": 0.015,
+    "micro_extent_ratio": 0.025,
+    "max_micro_fraction": 0.35,
+    "grid_bucket_min_count": 12,
+    "max_grid_fraction": 0.4,
+    "minimum_scale_bands": 3,
+    "scale_hierarchy_min_count": 20,
+    "max_auto_repair_rounds": 5
+  },
+  "screenshots": {
+    "width": 1400,
+    "height": 1000,
+    "required_views": [
+      "perspective",
+      "front",
+      "right",
+      "back",
+      "top_or_isometric"
+    ]
+  }
+}

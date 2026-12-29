@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.2.0",
+  "groups": [
+    {
+      "group_id": "foreground_rocks",
+      "label": "前景框景岩石",
+      "geometry_role": "volume",
+      "closure": "closed",
+      "continuity": "independent",
+      "attachment": "independent",
+      "allowed_template_ids": [
+        10009007
+      ],
+      "primitive_priority": [
+        10009007
+      ],
+      "primitive_priority_notes": "五棱锥直接表达低多边形岩峰与向上收束。",
+      "primitive_budget": {
+        "min": 2,
+        "max": 6
+      }
+    },
+    {
+      "group_id": "path_lanterns",
+      "label": "路径重复灯具",
+      "geometry_role": "detail",
+      "closure": "not_applicable",
+      "continuity": "segmented",
+      "attachment": "independent",
+      "allowed_template_ids": [
+        10009002,
+        10009008
+      ],
+      "primitive_priority": [
+        10009008,
+        10009002
+      ],
+      "primitive_priority_notes": "圆柱优先表达灯杆，球体只用于发光灯罩。",
+      "primitive_budget": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    {
+      "group_id": "mid_pavilion",
+      "label": "中景主体建筑",
+      "geometry_role": "volume",
+      "closure": "closed",
+      "continuity": "continuous",
+      "attachment": "connected",
+      "allowed_template_ids": [
+        10009001,
+        10009005
+      ],
+      "primitive_priority": [
+        10009001,
+        10009005
+      ],
+      "primitive_priority_notes": "长方体优先建立台基与主体，五棱柱用于屋顶折面轮廓。",
+      "primitive_budget": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    {
+      "group_id": "signage",
+      "label": "入口基元文字",
+      "geometry_role": "detail",
+      "closure": "not_applicable",
+      "continuity": "segmented",
+      "attachment": "attached",
+      "allowed_template_ids": [
+        10009001
+      ],
+      "primitive_priority": [
+        10009001
+      ],
+      "primitive_priority_notes": "薄长方体笔画能保持近景文字的几何厚度和可读轮廓。",
+      "primitive_budget": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    {
+      "group_id": "background_peaks",
+      "label": "远景天际线山峰",
+      "geometry_role": "volume",
+      "closure": "closed",
+      "continuity": "independent",
+      "attachment": "independent",
+      "allowed_template_ids": [
+        10009007
+      ],
+      "primitive_priority": [
+        10009007
+      ],
+      "primitive_priority_notes": "五棱锥用少量大基元形成远景山峰剪影，避免远景微型碎片。",
+      "primitive_budget": {
+        "min": 3,
+        "max": 6
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "type": "attaches_to",
+      "from_group": "signage",
+      "to_group": "mid_pavilion"
+    },
+    {
+      "type": "supports",
+      "from_group": "foreground_rocks",
+      "to_group": "path_lanterns"
+    }
+  ]
+}

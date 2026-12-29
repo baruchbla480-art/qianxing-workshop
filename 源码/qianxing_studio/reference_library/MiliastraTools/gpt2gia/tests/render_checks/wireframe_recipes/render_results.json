@@ -1,0 +1,95 @@
+{
+  "scope": "isolated_technique_renderer_check_not_game_validation",
+  "results": [
+    {
+      "recipe_id": "horizontal_circle",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "horizontal_circle.png"
+    },
+    {
+      "recipe_id": "vertical_circle",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "vertical_circle.png"
+    },
+    {
+      "recipe_id": "horizontal_ellipse",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "horizontal_ellipse.png"
+    },
+    {
+      "recipe_id": "front_rectangle",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "front_rectangle.png"
+    },
+    {
+      "recipe_id": "horizontal_rectangle",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "horizontal_rectangle.png"
+    },
+    {
+      "recipe_id": "side_rectangle",
+      "component_count": 1,
+      "backend": "python_playwright_chromium_same_viewer",
+      "page_errors": [],
+      "preview_metadata": {
+        "wireframe": {
+          "mode": "uncalibrated_screen_space_stroke",
+          "strokeWidthPx": 2.2,
+          "thicknessScalesWithObject": false,
+          "physicalThickness": null
+        }
+      },
+      "file": "side_rectangle.png"
+    }
+  ]
+}

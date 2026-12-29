@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.2.0",
+  "status": "planned",
+  "style_mode": "low_poly",
+  "shape_language": {
+    "silhouette_first": true,
+    "large_planes_first": true,
+    "curve_treatment": "faceted",
+    "symmetry_policy": "intentional_asymmetry",
+    "detail_policy": "identity_features"
+  },
+  "surface_language": {
+    "color_mode": "flat_palette_with_value_steps",
+    "palette_max_colors": 16,
+    "allow_noise": false,
+    "allow_pixel_sampling": false
+  },
+  "budgets": {
+    "total_component_max": 40,
+    "primary_structure_fraction_min": 0.3,
+    "detail_component_fraction_max": 0.6,
+    "silhouette_tolerance_fraction": 0.08,
+    "minimum_projected_feature_fraction": 0.01
+  },
+  "depth_lod": [
+    {
+      "layer_id": "foreground",
+      "max_components_per_group": 10,
+      "max_colors_per_group": 5,
+      "allow_micro_detail": true
+    },
+    {
+      "layer_id": "midground",
+      "max_components_per_group": 8,
+      "max_colors_per_group": 4,
+      "allow_micro_detail": true
+    },
+    {
+      "layer_id": "background",
+      "max_components_per_group": 4,
+      "max_colors_per_group": 3,
+      "allow_micro_detail": false
+    }
+  ],
+  "group_overrides": [
+    {
+      "group_id": "foreground_rocks",
+      "role": "secondary",
+      "component_max": 4,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "少量大折面用于前景框景。"
+    },
+    {
+      "group_id": "path_lanterns",
+      "role": "detail",
+      "component_max": 10,
+      "color_max": 5,
+      "must_affect_silhouette": false,
+      "reason": "重复灯具提供路径节奏和尺度参照。"
+    },
+    {
+      "group_id": "mid_pavilion",
+      "role": "primary",
+      "component_max": 8,
+      "color_max": 4,
+      "must_affect_silhouette": true,
+      "reason": "中景建筑是主要叙事体量。"
+    },
+    {
+      "group_id": "signage",
+      "role": "detail",
+      "component_max": 5,
+      "color_max": 2,
+      "must_affect_silhouette": false,
+      "reason": "三笔文字保留必要语义。"
+    },
+    {
+      "group_id": "background_peaks",
+      "role": "primary",
+      "component_max": 4,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "远景仅保留三座大山峰的天际线。"
+    }
+  ],
+  "forbidden_patterns": [
+    "uniform_micro_tiles",
+    "pixel_noise",
+    "unjustified_subdivision",
+    "hidden_detail",
+    "smooth_curve_sampled_by_cuboids"
+  ]
+}

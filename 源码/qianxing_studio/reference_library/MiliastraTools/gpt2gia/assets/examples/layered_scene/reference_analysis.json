@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.2.0",
+  "input_mode": "text_only",
+  "views": [],
+  "view_fusion": {
+    "status": "not_applicable",
+    "coordinate_convention": "normalized_image_xy_top_left",
+    "landmarks": [],
+    "silhouette_constraints": [],
+    "conflicts": []
+  },
+  "occlusion_inference": {
+    "status": "not_present",
+    "relations": [],
+    "hidden_geometry": []
+  },
+  "scale_recovery": {
+    "status": "absolute_estimated",
+    "confidence": "medium",
+    "basis": "使用 1.8 米成年人作为弱标尺估计场景尺度；仅示范尺度契约。",
+    "targets": [
+      {
+        "target_id": "scene_extent",
+        "group_ids": [
+          "foreground_rocks",
+          "path_lanterns",
+          "mid_pavilion",
+          "signage",
+          "background_peaks"
+        ],
+        "mode": "absolute_estimated",
+        "bounds_size_m": [
+          19.88,
+          10.15,
+          27.11
+        ],
+        "reference_dimension": {
+          "kind": "human_height",
+          "value_m": 1.8,
+          "source": "场景说明中的成年人尺度假设",
+          "uncertainty_fraction": 0.15
+        },
+        "proportion_constraints": [
+          {
+            "numerator_axis": "z",
+            "denominator_axis": "x",
+            "target_ratio": 1.364,
+            "tolerance_fraction": 0.02,
+            "source": "场景总进深与总宽规划"
+          }
+        ],
+        "tolerance_fraction": 0.01
+      }
+    ]
+  }
+}

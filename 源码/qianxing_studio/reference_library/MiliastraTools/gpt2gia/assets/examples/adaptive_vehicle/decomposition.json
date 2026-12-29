@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.2.0",
+  "profile": "mechanical_equipment",
+  "template": "vehicle_aircraft",
+  "status": "planned",
+  "root_node_id": "vehicle_system",
+  "nodes": [
+    {
+      "node_id": "vehicle_system",
+      "parent_node_id": null,
+      "label": "飞行器系统",
+      "level": "system",
+      "group_ids": [],
+      "function": "承载、推进、操纵与停靠的完整飞行器。",
+      "mechanical_role": "other",
+      "visibility": "external",
+      "motion": "static",
+      "removable": false,
+      "split_evidence": [
+        "functional_boundary"
+      ]
+    },
+    {
+      "node_id": "structure_module",
+      "parent_node_id": "vehicle_system",
+      "label": "承载与气动结构",
+      "level": "module",
+      "group_ids": [],
+      "function": "形成主体轮廓并承载其他模块。",
+      "mechanical_role": "frame",
+      "visibility": "mixed",
+      "motion": "static",
+      "removable": false,
+      "split_evidence": [
+        "functional_boundary",
+        "silhouette_break"
+      ]
+    },
+    {
+      "node_id": "propulsion_module",
+      "parent_node_id": "vehicle_system",
+      "label": "推进模块",
+      "level": "module",
+      "group_ids": [],
+      "function": "提供双侧推进与尾部喷流。",
+      "mechanical_role": "actuator",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "interface_boundary"
+      ]
+    },
+    {
+      "node_id": "landing_module",
+      "parent_node_id": "vehicle_system",
+      "label": "起落模块",
+      "level": "module",
+      "group_ids": [],
+      "function": "提供落地支撑与离地间隙。",
+      "mechanical_role": "frame",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "visible_seam"
+      ]
+    },
+    {
+      "node_id": "hull_part",
+      "parent_node_id": "structure_module",
+      "label": "主船体",
+      "level": "part",
+      "group_ids": [
+        "hull"
+      ],
+      "function": "形成主要承载体量和机首机尾主轴。",
+      "mechanical_role": "housing",
+      "visibility": "external",
+      "motion": "static",
+      "removable": false,
+      "split_evidence": [
+        "silhouette_break",
+        "functional_boundary"
+      ]
+    },
+    {
+      "node_id": "cockpit_part",
+      "parent_node_id": "structure_module",
+      "label": "座舱罩",
+      "level": "part",
+      "group_ids": [
+        "cockpit"
+      ],
+      "function": "形成驾驶区域外罩与视觉焦点。",
+      "mechanical_role": "cover",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "material_change",
+        "visible_seam"
+      ]
+    },
+    {
+      "node_id": "wing_part",
+      "parent_node_id": "structure_module",
+      "label": "主翼",
+      "level": "part",
+      "group_ids": [
+        "wings"
+      ],
+      "function": "提供横向轮廓、升力面和稳定性。",
+      "mechanical_role": "frame",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "silhouette_break",
+        "interface_boundary"
+      ]
+    },
+    {
+      "node_id": "tail_part",
+      "parent_node_id": "structure_module",
+      "label": "尾翼与尾框",
+      "level": "part",
+      "group_ids": [
+        "tail"
+      ],
+      "function": "形成尾部稳定与保护结构。",
+      "mechanical_role": "control",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "silhouette_break",
+        "functional_boundary"
+      ]
+    },
+    {
+      "node_id": "engine_part",
+      "parent_node_id": "propulsion_module",
+      "label": "双侧发动机",
+      "level": "part",
+      "group_ids": [
+        "engines"
+      ],
+      "function": "提供主推进。",
+      "mechanical_role": "actuator",
+      "visibility": "external",
+      "motion": "rotating",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "interface_boundary"
+      ]
+    },
+    {
+      "node_id": "engine_guard_part",
+      "parent_node_id": "propulsion_module",
+      "label": "发动机护环",
+      "level": "part",
+      "group_ids": [
+        "frames"
+      ],
+      "function": "保护喷口外缘并强调推进器边界。",
+      "mechanical_role": "safety",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "visible_seam",
+        "maintenance_boundary"
+      ]
+    },
+    {
+      "node_id": "landing_part",
+      "parent_node_id": "landing_module",
+      "label": "起落滑轨与垫脚",
+      "level": "part",
+      "group_ids": [
+        "landing"
+      ],
+      "function": "承受落地载荷并保持机身离地。",
+      "mechanical_role": "frame",
+      "visibility": "external",
+      "motion": "static",
+      "removable": true,
+      "split_evidence": [
+        "functional_boundary",
+        "visible_seam"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "interface_id": "hull_cockpit_mount",
+      "from_node_id": "hull_part",
+      "to_node_id": "cockpit_part",
+      "joint_type": "mounted",
+      "axis": null,
+      "limits": null,
+      "contact": "overlap",
+      "function": "座舱罩安装于主船体上方。",
+      "confidence": "high"
+    },
+    {
+      "interface_id": "hull_wing_fixed",
+      "from_node_id": "hull_part",
+      "to_node_id": "wing_part",
+      "joint_type": "fixed",
+      "axis": null,
+      "limits": null,
+      "contact": "overlap",
+      "function": "主翼固定连接到船体两侧。",
+      "confidence": "high"
+    },
+    {
+      "interface_id": "hull_tail_fixed",
+      "from_node_id": "hull_part",
+      "to_node_id": "tail_part",
+      "joint_type": "fixed",
+      "axis": null,
+      "limits": null,
+      "contact": "touching",
+      "function": "尾部稳定结构安装于船体后段。",
+      "confidence": "high"
+    },
+    {
+      "interface_id": "hull_engine_mount",
+      "from_node_id": "hull_part",
+      "to_node_id": "engine_part",
+      "joint_type": "mounted",
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": null,
+      "contact": "overlap",
+      "function": "发动机以 X 轴为推进轴安装于船体后侧。",
+      "confidence": "high"
+    },
+    {
+      "interface_id": "engine_guard_mount",
+      "from_node_id": "engine_part",
+      "to_node_id": "engine_guard_part",
+      "joint_type": "fixed",
+      "axis": null,
+      "limits": null,
+      "contact": "nested",
+      "function": "护环套设于喷口外缘。",
+      "confidence": "high"
+    },
+    {
+      "interface_id": "hull_landing_mount",
+      "from_node_id": "hull_part",
+      "to_node_id": "landing_part",
+      "joint_type": "fixed",
+      "axis": null,
+      "limits": null,
+      "contact": "touching",
+      "function": "起落滑轨固定在船体下方。",
+      "confidence": "high"
+    }
+  ]
+}

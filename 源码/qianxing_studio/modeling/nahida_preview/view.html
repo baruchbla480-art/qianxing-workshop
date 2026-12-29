@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; img-src blob: data:; connect-src blob: data:; style-src 'unsafe-inline'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>千星工坊 · 场景预览</title>
+<style>
+*{box-sizing:border-box}body{background:#182133;color:#fff;margin:0;font:14px system-ui,"Microsoft YaHei",sans-serif}
+canvas{width:100vw;height:100vh;display:block;touch-action:none}
+#state{position:absolute;inset:35% 10% auto;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+aside{position:absolute;top:16px;left:16px;max-width:calc(100vw - 32px);display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#152038e8;border-radius:10px;padding:10px 12px;box-shadow:0 3px 12px #0d16242e}
+label{display:flex;align-items:center;gap:4px}
+[hidden]{display:none!important}
+input{accent-color:#ffdd9a;margin:0}
+select,button{color:inherit;background:#354662;border:1px solid #596d8b;border-radius:5px;font:inherit;padding:4px;cursor:pointer}
+button{padding:4px 9px;color:#ffdc99}
+:focus-visible{outline:2px solid #ffdc99}
+footer{position:absolute;bottom:14px;left:16px;pointer-events:none;font-size:13px;text-shadow:0 1px 4px #122441,0 1px 6px #122441}
+</style></head><body><canvas></canvas><div role="status" id="state">正在载入本地场景…</div>
+<aside aria-label="场景检查">
+<select aria-label="着色" data-key="mode"><option value="toon">纳西妲风格</option><option value="rendered">渲染</option><option value="material">材质</option><option value="solid">实体</option><option value="wireframe">线框</option></select>
+<select aria-label="光照" data-key="preset"><option value="daylight">白天</option><option value="sunset">黄昏</option><option value="night">夜晚</option><option value="studio">工作室</option></select>
+<label><input type="checkbox" data-key="outline">描边</label>
+<label><input type="checkbox" data-key="bloom">泛光</label>
+<label><input type="checkbox" data-key="wind">风动</label>
+<label><input type="checkbox" data-key="shadows">阴影</label>
+<label hidden><input type="checkbox" data-key="xray">透视</label>
+<button type="button" data-home>复位</button>
+</aside>
+<footer>左键旋转 · 右键平移 · 滚轮缩放　|　本机离线预览，特效不写进 GIA</footer>
+<script id="model" type="application/octet-stream">__QX_MODEL__</script>
+<script>
+function decode(data){const raw=atob(data);const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes}
+function showError(error){document.body.dataset.ready='error';const state=document.getElementById('state');state.hidden=false;state.textContent=String(error?.message||error);console.error(error)}
+window.addEventListener('error',event=>showError(event.error||event.message))
+const modules=__QX_MODULES__,imports={}
+for(const [key,value] of Object.entries(modules)) imports[key]=URL.createObjectURL(new Blob([decode(value)],{type:'text/javascript'}))
+const source=document.createElement('script')
+source.type='importmap';source.textContent=JSON.stringify({imports});document.head.appendChild(source)
+</script>
+<script type="module">
+__QX_SCRIPT__
+</script><!--
+__QX_SOURCE_LICENSE__
+--></body></html>

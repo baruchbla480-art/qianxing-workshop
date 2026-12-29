@@ -1,0 +1,290 @@
+{
+  "schema_version": "2.2.0",
+  "scene_scope": "environment",
+  "coordinate_plan": {
+    "planning_status": "planned",
+    "world_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ground_y": 0.0,
+    "scene_bounds": {
+      "min": [
+        -11.0,
+        -0.1,
+        -5.0
+      ],
+      "max": [
+        11.0,
+        11.0,
+        24.0
+      ]
+    },
+    "scale_reference": {
+      "kind": "known_dimension",
+      "value": 1.8,
+      "unit": "meter",
+      "basis": "以假想成年人 1.8 米身高统一建筑、灯具与山体的尺度。"
+    },
+    "anchors": [
+      {
+        "anchor_id": "arrival_center",
+        "position": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "purpose": "前景路径与灯具阵列的构图中心。",
+        "group_ids": [
+          "foreground_rocks",
+          "path_lanterns"
+        ]
+      },
+      {
+        "anchor_id": "pavilion_entrance",
+        "position": [
+          0.0,
+          0.0,
+          4.4
+        ],
+        "purpose": "中景主体入口与文字定位基准。",
+        "group_ids": [
+          "mid_pavilion",
+          "signage"
+        ]
+      },
+      {
+        "anchor_id": "horizon_center",
+        "position": [
+          0.0,
+          0.0,
+          19.0
+        ],
+        "purpose": "远景山体天际线中心。",
+        "group_ids": [
+          "background_peaks"
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "zone_id": "arrival_zone",
+        "bounds": {
+          "min": [
+            -7.0,
+            -0.1,
+            -5.0
+          ],
+          "max": [
+            7.0,
+            3.0,
+            2.8
+          ]
+        },
+        "purpose": "前景框景、路径引导与重复灯具。",
+        "group_ids": [
+          "foreground_rocks",
+          "path_lanterns"
+        ]
+      },
+      {
+        "zone_id": "pavilion_zone",
+        "bounds": {
+          "min": [
+            -4.0,
+            -0.1,
+            3.5
+          ],
+          "max": [
+            4.0,
+            7.0,
+            9.0
+          ]
+        },
+        "purpose": "中景叙事主体、入口与文字。",
+        "group_ids": [
+          "mid_pavilion",
+          "signage"
+        ]
+      },
+      {
+        "zone_id": "horizon_zone",
+        "bounds": {
+          "min": [
+            -11.0,
+            -0.1,
+            13.0
+          ],
+          "max": [
+            11.0,
+            11.0,
+            24.0
+          ]
+        },
+        "purpose": "远景尺度与天际线。",
+        "group_ids": [
+          "background_peaks"
+        ]
+      }
+    ]
+  },
+  "camera_plan": {
+    "position": [
+      0.0,
+      6.0,
+      -12.0
+    ],
+    "target": [
+      0.0,
+      2.5,
+      8.0
+    ],
+    "fov_degrees": 48.0,
+    "depth_layers": [
+      {
+        "layer_id": "foreground",
+        "order": 0,
+        "distance_range": [
+          8.0,
+          15.0
+        ],
+        "group_ids": [
+          "foreground_rocks",
+          "path_lanterns"
+        ],
+        "purpose": "framing",
+        "detail_level": "high",
+        "target_screen_fraction": [
+          0.08,
+          0.35
+        ],
+        "occlusion_policy": "岩石与灯具可框住画面边缘，不得完全遮挡中景入口。"
+      },
+      {
+        "layer_id": "midground",
+        "order": 1,
+        "distance_range": [
+          15.0,
+          24.0
+        ],
+        "group_ids": [
+          "mid_pavilion",
+          "signage"
+        ],
+        "purpose": "primary_subject",
+        "detail_level": "high",
+        "target_screen_fraction": [
+          0.25,
+          0.6
+        ],
+        "occlusion_policy": "建筑保持主要轮廓和入口文字可读，不被前景连续遮挡。"
+      },
+      {
+        "layer_id": "background",
+        "order": 2,
+        "distance_range": [
+          25.0,
+          40.0
+        ],
+        "group_ids": [
+          "background_peaks"
+        ],
+        "purpose": "horizon",
+        "detail_level": "silhouette_only",
+        "target_screen_fraction": [
+          0.15,
+          0.45
+        ],
+        "occlusion_policy": "山峰形成天际线，可被中景建筑局部遮挡。"
+      }
+    ]
+  },
+  "repeat_policy": {
+    "status": "planned",
+    "sets": [
+      {
+        "repeat_id": "path_lantern_pair_rows",
+        "prototype_instance_id": "lantern_01",
+        "placement_mode": "grid",
+        "topology_policy": "shared",
+        "spacing": {
+          "minimum": 3.0,
+          "rhythm": "两列灯具沿路径以 3 米纵向节奏排列。"
+        },
+        "variation": {
+          "seed": 1631,
+          "position_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_jitter": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uniform_scale_range": [
+            0.95,
+            1.0
+          ],
+          "color_policy": "controlled_shift"
+        },
+        "invariants": [
+          "每个实例保持一根圆柱灯杆和一个球形灯罩，灯罩始终位于灯杆上方。"
+        ],
+        "instances": [
+          {
+            "instance_id": "lantern_01",
+            "member_component_ids": [
+              "lantern_01_post",
+              "lantern_01_light"
+            ]
+          },
+          {
+            "instance_id": "lantern_02",
+            "member_component_ids": [
+              "lantern_02_post",
+              "lantern_02_light"
+            ]
+          },
+          {
+            "instance_id": "lantern_03",
+            "member_component_ids": [
+              "lantern_03_post",
+              "lantern_03_light"
+            ]
+          },
+          {
+            "instance_id": "lantern_04",
+            "member_component_ids": [
+              "lantern_04_post",
+              "lantern_04_light"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "surface_content_policy": {
+    "status": "planned",
+    "items": [
+      {
+        "content_id": "entrance_letter_a",
+        "host_group_id": "mid_pavilion",
+        "content_type": "literal_text",
+        "source_semantics": "入口正面的字母 A，必须保持逐字可读。",
+        "salience": "high",
+        "readability": "readable",
+        "strategy": "primitive_geometry",
+        "component_budget": 3,
+        "target_component_ids": [
+          "sign_a_left_001",
+          "sign_a_right_001",
+          "sign_a_cross_001"
+        ],
+        "reason": "文字位于中景视觉中心，使用三根薄长方体笔画保留语义，不使用位图贴图。"
+      }
+    ]
+  }
+}

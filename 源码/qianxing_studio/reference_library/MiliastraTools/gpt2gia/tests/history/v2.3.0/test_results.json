@@ -1,0 +1,196 @@
+{
+  "release": "v2.3.0",
+  "tested_at": "2026-09-22T15:57:08.546685+00:00",
+  "python": "3.13.5",
+  "node": "v22.16.0",
+  "platform": "Linux",
+  "unit_tests": {
+    "run": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true
+  },
+  "source_template_sha256": "641e83ac29cbbcae166590ab226d79c11e66a93545c43aa10a6a8a50dbbef7ed",
+  "preview_geometry_cases": 33,
+  "render_checks": [
+    {
+      "example": "adaptive_vehicle",
+      "automatic_errors": 0,
+      "model_validation_status": "NEEDS_REVIEW",
+      "confirmation_is_synthetic_fixture": true,
+      "events": [
+        {
+          "time": "2026-09-22T15:52:06.019Z",
+          "event": "screenshot",
+          "prompt_sha256": "f6fffc0c97aa3f5867dc4cd62db87ca37b7555a85925f5e552acd11fe94d9c40",
+          "contract_sha256": "bd1eb74a80facc9977bf68e2b3dfa0507ad67d9cf5620d28e758fe1cae261a88",
+          "backend": "playwright_browser",
+          "transport": "inline_assets",
+          "mode": "final",
+          "group": null
+        },
+        {
+          "time": "2026-09-22T15:55:07.266Z",
+          "event": "screenshot",
+          "prompt_sha256": "f6fffc0c97aa3f5867dc4cd62db87ca37b7555a85925f5e552acd11fe94d9c40",
+          "contract_sha256": "bd1eb74a80facc9977bf68e2b3dfa0507ad67d9cf5620d28e758fe1cae261a88",
+          "backend": "playwright_browser",
+          "transport": "inline_assets",
+          "mode": "step",
+          "group": "hull"
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "contact_sheet.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "3e2d6b6ce0b3b9ee0f0dc62b9ab5b51f4b918f417cf3bfda240a0368a160f0ca"
+        },
+        {
+          "name": "final_back.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "5c10648398cdb5873493e8f461eee82656804d9206ff06266e6aca65ebe7178f"
+        },
+        {
+          "name": "final_front.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "cdeef90754fea2970eb45028d5499be16432a99e7963a16640cce5d8c4680b46"
+        },
+        {
+          "name": "final_perspective.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "a9b93ae398fd33732cb67d94bf2102ccdf44bf9130194351e3724a1a9a0fb0aa"
+        },
+        {
+          "name": "final_right.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "265efd87cd88f5010309b19e3ff771e4afa0b14251caa90f2cd2ffab88524ebf"
+        },
+        {
+          "name": "final_top_or_isometric.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "0a6d9532ebf89c6c6e72d4af44638eb33d009882cc0c6ba11e12b1ca6198afff"
+        },
+        {
+          "name": "step_01_hull.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "a9b93ae398fd33732cb67d94bf2102ccdf44bf9130194351e3724a1a9a0fb0aa"
+        }
+      ]
+    },
+    {
+      "example": "layered_scene",
+      "automatic_errors": 0,
+      "model_validation_status": "NEEDS_REVIEW",
+      "confirmation_is_synthetic_fixture": true,
+      "events": [
+        {
+          "time": "2026-09-22T15:52:03.100Z",
+          "event": "screenshot",
+          "prompt_sha256": "f6fffc0c97aa3f5867dc4cd62db87ca37b7555a85925f5e552acd11fe94d9c40",
+          "contract_sha256": "bd1eb74a80facc9977bf68e2b3dfa0507ad67d9cf5620d28e758fe1cae261a88",
+          "backend": "playwright_browser",
+          "transport": "inline_assets",
+          "mode": "final",
+          "group": null
+        },
+        {
+          "time": "2026-09-22T15:55:08.987Z",
+          "event": "screenshot",
+          "prompt_sha256": "f6fffc0c97aa3f5867dc4cd62db87ca37b7555a85925f5e552acd11fe94d9c40",
+          "contract_sha256": "bd1eb74a80facc9977bf68e2b3dfa0507ad67d9cf5620d28e758fe1cae261a88",
+          "backend": "playwright_browser",
+          "transport": "inline_assets",
+          "mode": "step",
+          "group": "mid_pavilion"
+        }
+      ],
+      "screenshots": [
+        {
+          "name": "contact_sheet.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "7ae5c6cf8c864928c24fac5b1843f219c96a2ed2d29481de3f4b6c955e278f7c"
+        },
+        {
+          "name": "final_back.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "4615188537bff16528ed0af06dcac3099b49731a5342226e2eadfea7bae87479"
+        },
+        {
+          "name": "final_front.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "63027a7024d7c8581abfe171eb1d3464fb5e14fd6a8299e394ab373a92b03d23"
+        },
+        {
+          "name": "final_perspective.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "548744e97ee7d584613a850401f35f3ed73bd6b3badd7abf3423f3689a42a00a"
+        },
+        {
+          "name": "final_right.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "70f15f1e13e8da2f6479b031cb108010005b93be4d8f3cc6196cc82b1287d8fc"
+        },
+        {
+          "name": "final_top_or_isometric.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "81ec8b6d9b2d08904e17bb95375c1583567a6baebabba4cf5a2f2057e73c25cd"
+        },
+        {
+          "name": "step_01_mid_pavilion.png",
+          "size": [
+            1400,
+            1000
+          ],
+          "sha256": "548744e97ee7d584613a850401f35f3ed73bd6b3badd7abf3423f3689a42a00a"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "确认记录来源需要宿主核对，不提供身份认证",
+    "未在 Windows 系统实跑",
+    "Canvas 后端未进行新的端到端测试",
+    "模型人工验收保留 NEEDS_REVIEW"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPT2GIA 先确认 Prompt 再建模"
+  short_description: "十四章 Prompt 审阅、Y-up 基元复用、线框固定线厚与预览验证"
+  default_prompt: "使用 $gpt2gia。先完整读取 references/template.prompt.md、模板使用规则及 references/primitive-recipes.md，按当前任务生成完整十四章 Prompt 和技术契约，展示并等待我的确认；未经确认不要初始化模型、创建组件或预览。确认后再按 Y-up、连续浮点及已确认基元集合执行建模与验证。适合的细圆环和矩形框优先压扁原生线框，线厚不随缩放改变；固定像素预览不能代替真实游戏线厚标定。"

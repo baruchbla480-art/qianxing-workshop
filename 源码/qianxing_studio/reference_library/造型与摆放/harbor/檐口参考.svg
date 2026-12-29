@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380">
+<rect width="780" height="380" fill="#f7f4e9"/>
+<g font-family="Microsoft YaHei" fill="#214050"><text x="36" y="42" font-size="22">潮汐渡口  /  木檐放样</text>
+<text x="36" y="72" font-size="15">右半侧按 100 格一米绘制，左侧镜像。金线为檐边。</text>
+<g fill="none" stroke="#b6bfaf" stroke-dasharray="6 6"><path d="M390 84V331 M66 238H714 M66 133H714"/></g>
+<g fill="none" stroke="#884331" stroke-width="15"><path d="M211 321V268H569V321 M184 285H597"/></g>
+<g fill="none" stroke="#24676b" stroke-width="16" stroke-linejoin="round">
+<polyline id="section" points="390,133 458,173 529,207 591,229 645,238 685,229"/>
+<use href="#section" transform="translate(780,0) scale(-1,1)"/></g>
+<path fill="none" stroke="#d99946" stroke-width="5" d="M93 241L135 250L189 241L251 219L322 185L390 145L458 185L529 219L591 241L645 250L687 241"/>
+<text x="415" y="120">脊 4.57 m</text><text x="607" y="284">檐端 3.61 m</text><text x="278" y="352">柱间 3.58 m，檐下留空</text></g></svg>

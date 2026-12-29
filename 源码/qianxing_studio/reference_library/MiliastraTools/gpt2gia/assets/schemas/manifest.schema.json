@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gpt2gia/manifest.schema.json",
+  "title": "GPT2GIA Manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "project_name",
+    "units",
+    "coordinate_system",
+    "transform_contract",
+    "allowed_template_ids",
+    "representation_mode",
+    "screenshots",
+    "prompt_workflow"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.2.0"
+    },
+    "project_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "units": {
+      "const": "meter"
+    },
+    "coordinate_system": {
+      "type": "object",
+      "required": [
+        "handedness",
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "handedness": {
+          "const": "right"
+        },
+        "x": {
+          "const": "right"
+        },
+        "y": {
+          "const": "up"
+        },
+        "z": {
+          "const": "depth"
+        }
+      }
+    },
+    "transform_contract": {
+      "type": "object",
+      "required": [
+        "origin",
+        "rotation_unit",
+        "rotation_order",
+        "transform_order"
+      ],
+      "properties": {
+        "origin": {
+          "const": "geometric_center"
+        },
+        "rotation_unit": {
+          "const": "degree"
+        },
+        "rotation_order": {
+          "const": "intrinsic_xyz"
+        },
+        "transform_order": {
+          "const": "scale_rotate_translate"
+        }
+      }
+    },
+    "allowed_template_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          10009001,
+          10009002,
+          10009003,
+          10009004,
+          10009005,
+          10009006,
+          10009007,
+          10009008,
+          10009009,
+          10009010,
+          10009011
+        ]
+      }
+    },
+    "representation_mode": {
+      "enum": [
+        "adaptive_primitives",
+        "restricted_primitives",
+        "cuboid_only",
+        "voxel_pixel"
+      ]
+    },
+    "screenshots": {
+      "type": "object"
+    },
+    "prompt_workflow": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "prompt_sha256",
+        "contract_sha256"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "prompt_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

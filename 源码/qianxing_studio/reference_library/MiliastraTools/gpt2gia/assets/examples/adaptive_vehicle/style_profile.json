@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.2.0",
+  "status": "planned",
+  "style_mode": "low_poly",
+  "shape_language": {
+    "silhouette_first": true,
+    "large_planes_first": true,
+    "curve_treatment": "mixed",
+    "symmetry_policy": "mostly_symmetric",
+    "detail_policy": "identity_features"
+  },
+  "surface_language": {
+    "color_mode": "flat_palette_with_value_steps",
+    "palette_max_colors": 16,
+    "allow_noise": false,
+    "allow_pixel_sampling": false
+  },
+  "budgets": {
+    "total_component_max": 30,
+    "primary_structure_fraction_min": 0.15,
+    "detail_component_fraction_max": 0.25,
+    "silhouette_tolerance_fraction": 0.05,
+    "minimum_projected_feature_fraction": 0.012
+  },
+  "depth_lod": [
+    {
+      "layer_id": "subject",
+      "max_components_per_group": 12,
+      "max_colors_per_group": 6,
+      "allow_micro_detail": true
+    }
+  ],
+  "group_overrides": [
+    {
+      "group_id": "hull",
+      "role": "primary",
+      "component_max": 8,
+      "color_max": 4,
+      "must_affect_silhouette": true,
+      "reason": "主船体承担整体长轴与主要体量。"
+    },
+    {
+      "group_id": "cockpit",
+      "role": "detail",
+      "component_max": 3,
+      "color_max": 2,
+      "must_affect_silhouette": true,
+      "reason": "座舱是高辨识焦点，但不需要微型分件。"
+    },
+    {
+      "group_id": "wings",
+      "role": "secondary",
+      "component_max": 8,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "主翼决定正视与俯视轮廓。"
+    },
+    {
+      "group_id": "engines",
+      "role": "secondary",
+      "component_max": 8,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "推进器是主要功能结构。"
+    },
+    {
+      "group_id": "tail",
+      "role": "secondary",
+      "component_max": 5,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "尾翼和尾框决定背视与侧视辨识。"
+    },
+    {
+      "group_id": "frames",
+      "role": "detail",
+      "component_max": 4,
+      "color_max": 2,
+      "must_affect_silhouette": false,
+      "reason": "护环只保留功能性轮廓。"
+    },
+    {
+      "group_id": "landing",
+      "role": "connector",
+      "component_max": 8,
+      "color_max": 3,
+      "must_affect_silhouette": true,
+      "reason": "起落结构负责支撑关系和离地高度。"
+    }
+  ],
+  "forbidden_patterns": [
+    "uniform_micro_tiles",
+    "pixel_noise",
+    "unjustified_subdivision",
+    "hidden_detail",
+    "duplicate_symmetry_without_instance_rule",
+    "smooth_curve_sampled_by_cuboids"
+  ]
+}

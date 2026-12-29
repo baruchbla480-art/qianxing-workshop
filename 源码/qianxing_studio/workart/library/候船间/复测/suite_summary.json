@@ -1,0 +1,2949 @@
+{
+  "schemes": {
+    "liyue_eave": {
+      "label": "方案A · 璃月挑檐木构",
+      "blend": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\blends\\waiting_hall_liyue_eave.blend",
+      "blend_sha256": "652ed349188da156a20f5a5447393fab7c5fe1339963cd794dff03f4c49ed71c",
+      "placements_count": 12,
+      "walkway_pass": true,
+      "walkway_human_blocked": 0,
+      "walkway_camera_blocked": 0,
+      "canopy_eave_clipping": false,
+      "window_vista_ratio": 0.5833,
+      "repetition_groups": 18
+    },
+    "fontaine_arch": {
+      "label": "方案B · 枫丹石拱折坡顶",
+      "blend": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\blends\\waiting_hall_fontaine_arch.blend",
+      "blend_sha256": "91f6675c724d053219548e87f9bb9d0e73f88fd311d24c1050a46befe1a57d81",
+      "placements_count": 12,
+      "walkway_pass": true,
+      "walkway_human_blocked": 0,
+      "walkway_camera_blocked": 0,
+      "canopy_eave_clipping": false,
+      "window_vista_ratio": 0.4479,
+      "repetition_groups": 20
+    },
+    "inazuma_ishigaki": {
+      "label": "方案C · 稻妻石垣深檐木台",
+      "blend": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\blends\\waiting_hall_inazuma_ishigaki.blend",
+      "blend_sha256": "e0fa4b31f7ab5925dc22f4c1b68e7dee139405becb0d9082ff3676feebd7e4a2",
+      "placements_count": 12,
+      "walkway_pass": true,
+      "walkway_human_blocked": 0,
+      "walkway_camera_blocked": 0,
+      "canopy_eave_clipping": false,
+      "window_vista_ratio": 0.5833,
+      "repetition_groups": 14
+    }
+  },
+  "studies": {
+    "study4_clutter_vs_clean": {
+      "cluttered_diag": {
+        "vista_name": "entry",
+        "near_dist_m": 5.5,
+        "bottom_band_fraction": 0.45,
+        "foreground_screen_fraction": 0.7024,
+        "bottom_foreground_fraction": 0.7131,
+        "foreground_prop_count": 12,
+        "bottom_prop_count": 10,
+        "clutter_detected": true,
+        "warnings": [
+          "近景(5.5m内)画面底部散落 10 件道具，占比 71.3%，存在杂乱挡视线风险"
+        ],
+        "bottom_props_detail": [
+          {
+            "part_id": "shell.wall.front.L",
+            "rays": 558,
+            "bottom_fraction": 0.2422
+          },
+          {
+            "part_id": "shell.wall.front.R",
+            "rays": 558,
+            "bottom_fraction": 0.2422
+          },
+          {
+            "part_id": "prop.clutter.00",
+            "rays": 190,
+            "bottom_fraction": 0.0825
+          },
+          {
+            "part_id": "prop.clutter.01",
+            "rays": 126,
+            "bottom_fraction": 0.0547
+          },
+          {
+            "part_id": "col.shaft.DL",
+            "rays": 68,
+            "bottom_fraction": 0.0295
+          },
+          {
+            "part_id": "col.shaft.DR",
+            "rays": 68,
+            "bottom_fraction": 0.0295
+          },
+          {
+            "part_id": "col.shoe.DL",
+            "rays": 28,
+            "bottom_fraction": 0.0122
+          },
+          {
+            "part_id": "col.shoe.DR",
+            "rays": 28,
+            "bottom_fraction": 0.0122
+          },
+          {
+            "part_id": "prop.clutter.04",
+            "rays": 18,
+            "bottom_fraction": 0.0078
+          },
+          {
+            "part_id": "prop.clutter.02",
+            "rays": 1,
+            "bottom_fraction": 0.0004
+          }
+        ]
+      },
+      "cluttered_walkway_pass": false,
+      "clean_diag": {
+        "vista_name": "entry",
+        "near_dist_m": 5.5,
+        "bottom_band_fraction": 0.45,
+        "foreground_screen_fraction": 0.6377,
+        "bottom_foreground_fraction": 0.5677,
+        "foreground_prop_count": 8,
+        "bottom_prop_count": 6,
+        "clutter_detected": true,
+        "warnings": [
+          "近景(5.5m内)画面底部散落 6 件道具，占比 56.8%，存在杂乱挡视线风险"
+        ],
+        "bottom_props_detail": [
+          {
+            "part_id": "shell.wall.front.L",
+            "rays": 558,
+            "bottom_fraction": 0.2422
+          },
+          {
+            "part_id": "shell.wall.front.R",
+            "rays": 558,
+            "bottom_fraction": 0.2422
+          },
+          {
+            "part_id": "col.shaft.DL",
+            "rays": 68,
+            "bottom_fraction": 0.0295
+          },
+          {
+            "part_id": "col.shaft.DR",
+            "rays": 68,
+            "bottom_fraction": 0.0295
+          },
+          {
+            "part_id": "col.shoe.DL",
+            "rays": 28,
+            "bottom_fraction": 0.0122
+          },
+          {
+            "part_id": "col.shoe.DR",
+            "rays": 28,
+            "bottom_fraction": 0.0122
+          }
+        ]
+      },
+      "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_04_clutter_vs_clean.png",
+      "comparison": {
+        "vista": "entry",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_04_clutter_vs_clean.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          260,
+          240,
+          760,
+          420
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.087197,
+          "roi_changed_pixel_fraction": 0.251758,
+          "mean_rgb_diff": 0.014718,
+          "rms_rgb_diff": 0.056908,
+          "mean_luminance_a": 0.708441,
+          "mean_luminance_b": 0.717126,
+          "mean_luminance_delta": 0.008685,
+          "mean_abs_luminance_diff": 0.014837
+        },
+        "before_sha256": "f9bb0439146ffeebd3565ba496e93400fe39dcfb320fead7bd4c34fec2aa3c06",
+        "after_sha256": "d0a2f913ced38a0dc7de654012e94f4e1650ebfa1f59c50e1e05c0312ec7cc30"
+      }
+    },
+    "study1_palette_only": {
+      "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_01_palette_only.png",
+      "comparison": {
+        "vista": "exterior_3q",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_01_palette_only.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          340,
+          210,
+          580,
+          350
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.624947,
+          "roi_changed_pixel_fraction": 0.922493,
+          "mean_rgb_diff": 0.102085,
+          "rms_rgb_diff": 0.15018,
+          "mean_luminance_a": 0.633289,
+          "mean_luminance_b": 0.661613,
+          "mean_luminance_delta": 0.028324,
+          "mean_abs_luminance_diff": 0.105189
+        },
+        "before_sha256": "a002b1878ef8ed038e0f7830d73024745043a7262acb1d908fe025bdcd2909fc",
+        "after_sha256": "32d6a6997e85c8c39b252454be2345a33fb46d7acdd8403987c2a0a527c0d5c5"
+      },
+      "exposure_before": {
+        "image_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\renders\\study1_raw_palette\\vista_exterior_3q.png",
+        "analyzed_size": [
+          1280,
+          720
+        ],
+        "roi": null,
+        "dark_crush_fraction": 0.0,
+        "bright_clip_fraction": 2e-06,
+        "miliastra_high_white_fraction": 0.0,
+        "luminance_mean": 0.633289,
+        "luminance_std": 0.172943,
+        "luminance_p05": 0.437021,
+        "luminance_p50": 0.568045,
+        "luminance_p95": 0.899275,
+        "dynamic_range_p95_p05": 0.462254,
+        "histogram_16bins": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8e-05,
+          0.00228,
+          0.04778,
+          0.19705,
+          0.17627,
+          0.2686,
+          0.0134,
+          0.00915,
+          0.00737,
+          0.00509,
+          0.27294,
+          0.0
+        ],
+        "warnings": []
+      },
+      "exposure_after": {
+        "image_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\renders\\scheme_liyue_eave\\vista_exterior_3q.png",
+        "analyzed_size": [
+          1280,
+          720
+        ],
+        "roi": null,
+        "dark_crush_fraction": 0.0,
+        "bright_clip_fraction": 2e-06,
+        "miliastra_high_white_fraction": 0.0,
+        "luminance_mean": 0.661613,
+        "luminance_std": 0.228842,
+        "luminance_p05": 0.296826,
+        "luminance_p50": 0.676151,
+        "luminance_p95": 0.930439,
+        "dynamic_range_p95_p05": 0.633613,
+        "histogram_16bins": [
+          0.0,
+          0.0,
+          0.0,
+          0.00929,
+          0.0867,
+          0.07937,
+          0.07237,
+          0.05756,
+          0.03554,
+          0.0417,
+          0.12019,
+          0.10437,
+          0.02074,
+          0.00857,
+          0.36359,
+          0.0
+        ],
+        "warnings": []
+      }
+    },
+    "study2_depth_only": {
+      "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_02_depth_window_only.png",
+      "comparison": {
+        "vista": "exterior_3q",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_02_depth_window_only.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          580,
+          240,
+          420,
+          280
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.022656,
+          "roi_changed_pixel_fraction": 0.172219,
+          "mean_rgb_diff": 0.008515,
+          "rms_rgb_diff": 0.064814,
+          "mean_luminance_a": 0.669868,
+          "mean_luminance_b": 0.661613,
+          "mean_luminance_delta": -0.008255,
+          "mean_abs_luminance_diff": 0.008885
+        },
+        "before_sha256": "dd911ad5f4760e7664956ab9692d0b90744d5cf9e72167bf8fa303159ac9d8cd",
+        "after_sha256": "32d6a6997e85c8c39b252454be2345a33fb46d7acdd8403987c2a0a527c0d5c5"
+      }
+    },
+    "study3_day_dusk_night": {
+      "sheet_day_night": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_03_day_vs_night.png",
+      "strip_all": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\strip_03_day_dusk_night.png",
+      "comparison": {
+        "vista": "entry",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_03_day_vs_night.png",
+        "lighting_study": true,
+        "identical_files": false,
+        "crop": [
+          340,
+          140,
+          600,
+          380
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 1.0,
+          "roi_changed_pixel_fraction": 1.0,
+          "mean_rgb_diff": 0.527808,
+          "rms_rgb_diff": 0.549921,
+          "mean_luminance_a": 0.717126,
+          "mean_luminance_b": 0.178482,
+          "mean_luminance_delta": -0.538644,
+          "mean_abs_luminance_diff": 0.538659
+        },
+        "before_sha256": "d0a2f913ced38a0dc7de654012e94f4e1650ebfa1f59c50e1e05c0312ec7cc30",
+        "after_sha256": "77af23f876acf90a647a78f7305afc5ab48e825a0aa2058450e8a19af16441ba"
+      },
+      "exposure_day": {
+        "image_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\renders\\scheme_liyue_eave\\vista_entry.png",
+        "analyzed_size": [
+          1280,
+          720
+        ],
+        "roi": null,
+        "dark_crush_fraction": 0.0,
+        "bright_clip_fraction": 0.0,
+        "miliastra_high_white_fraction": 0.0,
+        "luminance_mean": 0.717126,
+        "luminance_std": 0.226054,
+        "luminance_p05": 0.263399,
+        "luminance_p50": 0.740316,
+        "luminance_p95": 0.934644,
+        "dynamic_range_p95_p05": 0.671245,
+        "histogram_16bins": [
+          0.0,
+          0.0,
+          0.0,
+          0.03549,
+          0.07087,
+          0.04793,
+          0.03595,
+          0.00897,
+          0.00257,
+          0.06819,
+          0.00571,
+          0.29474,
+          0.04996,
+          0.00739,
+          0.35832,
+          0.01391
+        ],
+        "warnings": []
+      },
+      "exposure_dusk": {
+        "image_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\renders\\study3_dusk\\vista_entry.png",
+        "analyzed_size": [
+          1280,
+          720
+        ],
+        "roi": null,
+        "dark_crush_fraction": 0.0,
+        "bright_clip_fraction": 0.0,
+        "miliastra_high_white_fraction": 0.0,
+        "luminance_mean": 0.407353,
+        "luminance_std": 0.157001,
+        "luminance_p05": 0.115635,
+        "luminance_p50": 0.420086,
+        "luminance_p95": 0.580704,
+        "dynamic_range_p95_p05": 0.465069,
+        "histogram_16bins": [
+          0.0,
+          0.07118,
+          0.05252,
+          0.04302,
+          0.1095,
+          0.18588,
+          0.05843,
+          0.03768,
+          0.27644,
+          0.16381,
+          0.00153,
+          1e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "warnings": []
+      },
+      "exposure_night": {
+        "image_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\renders\\study3_night\\vista_entry.png",
+        "analyzed_size": [
+          1280,
+          720
+        ],
+        "roi": null,
+        "dark_crush_fraction": 0.134359,
+        "bright_clip_fraction": 1e-06,
+        "miliastra_high_white_fraction": 0.0,
+        "luminance_mean": 0.178482,
+        "luminance_std": 0.100963,
+        "luminance_p05": 0.021574,
+        "luminance_p50": 0.17118,
+        "luminance_p95": 0.358431,
+        "dynamic_range_p95_p05": 0.336857,
+        "histogram_16bins": [
+          0.14041,
+          0.23385,
+          0.16838,
+          0.24505,
+          0.09112,
+          0.08895,
+          0.03218,
+          1e-05,
+          1e-05,
+          0.0,
+          1e-05,
+          1e-05,
+          1e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "warnings": []
+      }
+    }
+  },
+  "closed_loop": {
+    "before_entry_visibility": {
+      "vista_name": "entry",
+      "subject_part_ids": [
+        "sign.wayfinding",
+        "sign.wayfinding.arrow",
+        "sign.wayfinding.border_B",
+        "sign.wayfinding.border_T",
+        "sign.wayfinding.cap",
+        "sign.wayfinding.emblem",
+        "sign.wayfinding.line1",
+        "sign.wayfinding.line2"
+      ],
+      "status": "partially_occluded",
+      "isolated_hits": 452,
+      "opaque_visible_hits": 293,
+      "alpha_aware_visible_hits": 293,
+      "opaque_bvh_visible_fraction": 0.64823,
+      "alpha_aware_visible_fraction": 0.64823,
+      "alpha_recovery_gain": 0.0,
+      "alpha_transparent_pass_events": 0,
+      "alpha_leaf_occluded_rays": 0,
+      "solid_occluded_rays": 159,
+      "support_occluded_rays": 0,
+      "samples_used": 180,
+      "grid_dims": [
+        180,
+        101
+      ],
+      "insufficient_samples": false,
+      "warnings": [],
+      "occluders_detail": [
+        {
+          "part_id": "prop.occluder.screen",
+          "source_uid": "334c74f1b67349abb46ef049ab9f60aa",
+          "obj_name": "prop.occluder.screen · 20002401",
+          "lost_rays": 159,
+          "lost_fraction": 0.35177,
+          "classification": "solid_occluder",
+          "locked": false,
+          "can_auto_fix": true,
+          "transparent_pass_rays": 0,
+          "support_reason": ""
+        }
+      ],
+      "transparent_pass_detail": [],
+      "camera": {
+        "location": [
+          0.0,
+          -6.1,
+          1.82
+        ],
+        "target": [
+          0.0,
+          1.55,
+          1.62
+        ],
+        "lens": 26.0,
+        "resolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    "before_side_visibility": {
+      "vista_name": "interior_side",
+      "subject_part_ids": [
+        "sign.wayfinding",
+        "sign.wayfinding.arrow",
+        "sign.wayfinding.border_B",
+        "sign.wayfinding.border_T",
+        "sign.wayfinding.cap",
+        "sign.wayfinding.emblem",
+        "sign.wayfinding.line1",
+        "sign.wayfinding.line2"
+      ],
+      "status": "visible",
+      "isolated_hits": 1253,
+      "opaque_visible_hits": 1182,
+      "alpha_aware_visible_hits": 1182,
+      "opaque_bvh_visible_fraction": 0.943336,
+      "alpha_aware_visible_fraction": 0.943336,
+      "alpha_recovery_gain": 0.0,
+      "alpha_transparent_pass_events": 0,
+      "alpha_leaf_occluded_rays": 0,
+      "solid_occluded_rays": 71,
+      "support_occluded_rays": 0,
+      "samples_used": 160,
+      "grid_dims": [
+        160,
+        90
+      ],
+      "insufficient_samples": false,
+      "warnings": [],
+      "occluders_detail": [
+        {
+          "part_id": "sign.post.L",
+          "source_uid": "cb9567245d92588db8402b330d205428",
+          "obj_name": "sign.post.L",
+          "lost_rays": 67,
+          "lost_fraction": 0.053472,
+          "classification": "solid_occluder",
+          "locked": false,
+          "can_auto_fix": true,
+          "transparent_pass_rays": 0,
+          "support_reason": ""
+        },
+        {
+          "part_id": "sign.post.R",
+          "source_uid": "f0d9350d4a825c79a04e407e4c6b510a",
+          "obj_name": "sign.post.R",
+          "lost_rays": 4,
+          "lost_fraction": 0.003192,
+          "classification": "solid_occluder",
+          "locked": false,
+          "can_auto_fix": true,
+          "transparent_pass_rays": 0,
+          "support_reason": ""
+        }
+      ],
+      "transparent_pass_detail": [],
+      "camera": {
+        "location": [
+          -2.22,
+          -1.78,
+          1.88
+        ],
+        "target": [
+          1.55,
+          1.05,
+          1.55
+        ],
+        "lens": 24.0,
+        "resolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    "before_walkway_pass": false,
+    "fix_move_decision": {
+      "status": "applied",
+      "applied": true,
+      "strategy": "relocate",
+      "target_part_id": "prop.occluder.screen",
+      "target_classification": "solid_occluder",
+      "lost_fraction_before": 0.35177,
+      "old_anchor_world": [
+        -0.12,
+        -0.45,
+        0.45
+      ],
+      "new_anchor_world": [
+        -2.08,
+        1.85,
+        0.45
+      ],
+      "skipped_supports": [],
+      "locked_blockers": [],
+      "updated_record": {
+        "part_id": "prop.occluder.screen",
+        "source_uid": "334c74f1b67349abb46ef049ab9f60aa",
+        "owner_id": "dressing",
+        "group_id": "hall_dressing",
+        "role": "prop",
+        "asset_id": 20002401,
+        "asset_name": "木质屏风",
+        "display_source": {
+          "library": "yuanxing_1.2.7",
+          "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+          "file": "geometry-1.blend",
+          "root_name": "木质屏风（2）",
+          "precision": "unverified",
+          "dependencies": [
+            "4770d71d0b57cb17bd00ef60b3fe717c173a65f4b233ccf8b79098157968ff3e",
+            "51872bd23b279520d8057ceb1eddb87e7ea13dba61b4cdc1ddb14a17babe7622",
+            "f869041fc24819536e7e3ee14526fbf933b84dc57176493695edc7551634163a"
+          ]
+        },
+        "template_binding": {
+          "status": "bound",
+          "template_id": 20002401,
+          "exportable": true,
+          "source": "yuanxing_1.2.7",
+          "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+          "asset_revision": "dd0a951b12fc0479047accdc8b452b04f444551d83ba9e08dfe96c2a64802bb3"
+        },
+        "geometry_evidence": "evaluated_mesh",
+        "is_standin": false,
+        "real_mesh_verified": true,
+        "collision_evidence": {
+          "status": "unknown_in_game",
+          "game_collision_verified": false,
+          "catalog_collision_flag": true,
+          "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+        },
+        "min_editable_scope": "whole_native_transform",
+        "mount_mode": "surface_upright",
+        "anchor_world": [
+          -2.08,
+          1.85,
+          0.45
+        ],
+        "hit_object": "floor.hall",
+        "hit_part_id": "floor.hall",
+        "hit_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "location": [
+          -2.08,
+          1.85,
+          0.450685
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.1047198
+        ],
+        "scale": [
+          0.88,
+          1.0,
+          0.94
+        ],
+        "world_matrix": [
+          [
+            0.8751793,
+            -0.1045285,
+            0.0,
+            -2.08
+          ],
+          [
+            0.0919851,
+            0.9945219,
+            0.0,
+            1.85
+          ],
+          [
+            0.0,
+            0.0,
+            0.94,
+            0.450685
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hand_placed": false,
+        "locked": false,
+        "lock_color": false,
+        "is_support_of": [],
+        "custom_color": null,
+        "contact_report": {
+          "origin": [
+            -2.08,
+            1.85,
+            0.450685
+          ],
+          "rotation_xyz_rad": [
+            0.0,
+            0.0,
+            0.1047198
+          ],
+          "scale": [
+            0.88,
+            1.0,
+            0.94
+          ],
+          "slope_deg": 0.0,
+          "slope_mode": "upright",
+          "foot_contacts": [
+            {
+              "foot_index": 0,
+              "world_xyz": [
+                -2.081229,
+                1.851001,
+                0.45
+              ],
+              "signed_gap_m": -0.0
+            },
+            {
+              "foot_index": 1,
+              "world_xyz": [
+                -0.783527,
+                1.993586,
+                0.450033
+              ],
+              "signed_gap_m": 3.3e-05
+            }
+          ],
+          "max_gap_m": 3.3e-05,
+          "min_gap_m": -0.0,
+          "one_foot_floating": false,
+          "floating_foot_count": 0,
+          "embedded_foot_count": 0,
+          "warnings": []
+        },
+        "replace_history": [],
+        "extra": {
+          "last_move_reason": "visual_qa_occlusion_relocate"
+        }
+      }
+    },
+    "fix_replace_decision": {
+      "status": "applied",
+      "applied": true,
+      "strategy": "replace_low",
+      "target_part_id": "prop.occluder.screen",
+      "target_classification": "solid_occluder",
+      "lost_fraction_before": 0.35177,
+      "old_asset_id": 20002401,
+      "old_asset_name": "木质屏风",
+      "new_asset_id": 20001082,
+      "new_asset_name": "矩形木质矮柜",
+      "new_height_m": 0.872863,
+      "candidates_considered": [
+        {
+          "asset_id": 20001082,
+          "name": "矩形木质矮柜",
+          "height_m": 0.872863
+        }
+      ],
+      "skipped_supports": [],
+      "locked_blockers": [],
+      "updated_record": {
+        "part_id": "prop.occluder.screen",
+        "source_uid": "334c74f1b67349abb46ef049ab9f60aa",
+        "owner_id": "dressing",
+        "group_id": "hall_dressing",
+        "role": "prop",
+        "asset_id": 20001082,
+        "asset_name": "矩形木质矮柜",
+        "display_source": {
+          "library": "yuanxing_1.2.7",
+          "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+          "file": "geometry-2.blend",
+          "root_name": "矩形木质矮柜",
+          "precision": "unverified",
+          "dependencies": [
+            "0991e822004c78c73a42f0ea85eb876e53cfa83c3e9146d79b40d9b8ff2b970f",
+            "171dbbdcbdc31c33a408ff5bb1cbd784be037089d0d07db8ddf5711d1e7c483e",
+            "2a1e821024fab777052b708f3202146fc0f3183649b00cce4a48e9b11f00be9e"
+          ]
+        },
+        "template_binding": {
+          "status": "bound",
+          "template_id": 20001082,
+          "exportable": true,
+          "source": "yuanxing_1.2.7",
+          "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+          "asset_revision": "a095142031116aa148f0118f4965f0d94d4ce5a9f1657413e64e516b3726e9f5"
+        },
+        "geometry_evidence": "evaluated_mesh",
+        "is_standin": false,
+        "real_mesh_verified": true,
+        "collision_evidence": {
+          "status": "unknown_in_game",
+          "game_collision_verified": false,
+          "catalog_collision_flag": true,
+          "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+        },
+        "min_editable_scope": "whole_native_transform",
+        "mount_mode": "surface_upright",
+        "anchor_world": [
+          -0.12,
+          -0.45,
+          0.45
+        ],
+        "hit_object": "floor.hall",
+        "hit_part_id": "floor.hall",
+        "hit_normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "location": [
+          -0.12,
+          -0.45,
+          0.449162
+        ],
+        "rotation_xyz_rad": [
+          0.0,
+          0.0,
+          0.1047198
+        ],
+        "scale": [
+          0.88,
+          1.0,
+          0.94
+        ],
+        "world_matrix": [
+          [
+            0.8751793,
+            -0.1045285,
+            0.0,
+            -0.12
+          ],
+          [
+            0.0919851,
+            0.9945219,
+            0.0,
+            -0.45
+          ],
+          [
+            0.0,
+            0.0,
+            0.94,
+            0.449162
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "hand_placed": false,
+        "locked": false,
+        "lock_color": false,
+        "is_support_of": [],
+        "custom_color": null,
+        "contact_report": {
+          "origin": [
+            -0.12,
+            -0.45,
+            0.449162
+          ],
+          "rotation_xyz_rad": [
+            0.0,
+            0.0,
+            0.1047198
+          ],
+          "scale": [
+            0.88,
+            1.0,
+            0.94
+          ],
+          "slope_deg": 0.0,
+          "slope_mode": "upright",
+          "foot_contacts": [
+            {
+              "foot_index": 0,
+              "world_xyz": [
+                -0.38513,
+                -0.821847,
+                0.45
+              ],
+              "signed_gap_m": -0.0
+            },
+            {
+              "foot_index": 1,
+              "world_xyz": [
+                -0.456649,
+                -0.141403,
+                0.45
+              ],
+              "signed_gap_m": -0.0
+            },
+            {
+              "foot_index": 2,
+              "world_xyz": [
+                0.216649,
+                -0.758597,
+                0.45
+              ],
+              "signed_gap_m": -0.0
+            },
+            {
+              "foot_index": 3,
+              "world_xyz": [
+                0.14513,
+                -0.078153,
+                0.45
+              ],
+              "signed_gap_m": -0.0
+            }
+          ],
+          "max_gap_m": -0.0,
+          "min_gap_m": -0.0,
+          "one_foot_floating": false,
+          "floating_foot_count": 0,
+          "embedded_foot_count": 0,
+          "warnings": []
+        },
+        "replace_history": [
+          {
+            "part_id": "prop.occluder.screen",
+            "source_uid": "334c74f1b67349abb46ef049ab9f60aa",
+            "owner_id": "dressing",
+            "group_id": "hall_dressing",
+            "role": "prop",
+            "asset_id": 20002401,
+            "asset_name": "木质屏风",
+            "display_source": {
+              "library": "yuanxing_1.2.7",
+              "catalog_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+              "file": "geometry-1.blend",
+              "root_name": "木质屏风（2）",
+              "precision": "unverified",
+              "dependencies": [
+                "4770d71d0b57cb17bd00ef60b3fe717c173a65f4b233ccf8b79098157968ff3e",
+                "51872bd23b279520d8057ceb1eddb87e7ea13dba61b4cdc1ddb14a17babe7622",
+                "f869041fc24819536e7e3ee14526fbf933b84dc57176493695edc7551634163a"
+              ]
+            },
+            "template_binding": {
+              "status": "bound",
+              "template_id": 20002401,
+              "exportable": true,
+              "source": "yuanxing_1.2.7",
+              "source_revision": "50d208f2310b2cc4ab452ccc9435350f095e8aad06dd5dbab3d4523d2de1d6b6",
+              "asset_revision": "dd0a951b12fc0479047accdc8b452b04f444551d83ba9e08dfe96c2a64802bb3"
+            },
+            "geometry_evidence": "evaluated_mesh",
+            "is_standin": false,
+            "real_mesh_verified": true,
+            "collision_evidence": {
+              "status": "unknown_in_game",
+              "game_collision_verified": false,
+              "catalog_collision_flag": true,
+              "note": "本地仅核对显示网格，未验证千星游戏内真实碰撞与可攀爬性"
+            },
+            "min_editable_scope": "whole_native_transform",
+            "mount_mode": "surface_upright",
+            "anchor_world": [
+              -0.12,
+              -0.45,
+              0.45
+            ],
+            "hit_object": "floor.hall",
+            "hit_part_id": "floor.hall",
+            "hit_normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "location": [
+              -0.12,
+              -0.45,
+              0.450685
+            ],
+            "rotation_xyz_rad": [
+              0.0,
+              0.0,
+              0.1047198
+            ],
+            "scale": [
+              0.88,
+              1.0,
+              0.94
+            ],
+            "world_matrix": [
+              [
+                0.8751793,
+                -0.1045285,
+                0.0,
+                -0.12
+              ],
+              [
+                0.0919851,
+                0.9945219,
+                0.0,
+                -0.45
+              ],
+              [
+                0.0,
+                0.0,
+                0.94,
+                0.450685
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "hand_placed": false,
+            "locked": false,
+            "lock_color": false,
+            "is_support_of": [],
+            "custom_color": null,
+            "contact_report": {
+              "origin": [
+                -0.12,
+                -0.45,
+                0.450685
+              ],
+              "rotation_xyz_rad": [
+                0.0,
+                0.0,
+                0.1047198
+              ],
+              "scale": [
+                0.88,
+                1.0,
+                0.94
+              ],
+              "slope_deg": 0.0,
+              "slope_mode": "upright",
+              "foot_contacts": [
+                {
+                  "foot_index": 0,
+                  "world_xyz": [
+                    -0.121229,
+                    -0.448999,
+                    0.45
+                  ],
+                  "signed_gap_m": -0.0
+                },
+                {
+                  "foot_index": 1,
+                  "world_xyz": [
+                    1.176473,
+                    -0.306414,
+                    0.450033
+                  ],
+                  "signed_gap_m": 3.3e-05
+                }
+              ],
+              "max_gap_m": 3.3e-05,
+              "min_gap_m": -0.0,
+              "one_foot_floating": false,
+              "floating_foot_count": 0,
+              "embedded_foot_count": 0,
+              "warnings": []
+            },
+            "extra": {}
+          }
+        ],
+        "extra": {}
+      }
+    },
+    "after_move_entry_visibility": {
+      "vista_name": "entry",
+      "subject_part_ids": [
+        "sign.wayfinding",
+        "sign.wayfinding.arrow",
+        "sign.wayfinding.border_B",
+        "sign.wayfinding.border_T",
+        "sign.wayfinding.cap",
+        "sign.wayfinding.emblem",
+        "sign.wayfinding.line1",
+        "sign.wayfinding.line2"
+      ],
+      "status": "visible",
+      "isolated_hits": 452,
+      "opaque_visible_hits": 452,
+      "alpha_aware_visible_hits": 452,
+      "opaque_bvh_visible_fraction": 1.0,
+      "alpha_aware_visible_fraction": 1.0,
+      "alpha_recovery_gain": 0.0,
+      "alpha_transparent_pass_events": 0,
+      "alpha_leaf_occluded_rays": 0,
+      "solid_occluded_rays": 0,
+      "support_occluded_rays": 0,
+      "samples_used": 180,
+      "grid_dims": [
+        180,
+        101
+      ],
+      "insufficient_samples": false,
+      "warnings": [],
+      "occluders_detail": [],
+      "transparent_pass_detail": [],
+      "camera": {
+        "location": [
+          0.0,
+          -6.1,
+          1.82
+        ],
+        "target": [
+          0.0,
+          1.55,
+          1.62
+        ],
+        "lens": 26.0,
+        "resolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    "after_move_side_visibility": {
+      "vista_name": "interior_side",
+      "subject_part_ids": [
+        "sign.wayfinding",
+        "sign.wayfinding.arrow",
+        "sign.wayfinding.border_B",
+        "sign.wayfinding.border_T",
+        "sign.wayfinding.cap",
+        "sign.wayfinding.emblem",
+        "sign.wayfinding.line1",
+        "sign.wayfinding.line2"
+      ],
+      "status": "visible",
+      "isolated_hits": 1253,
+      "opaque_visible_hits": 1182,
+      "alpha_aware_visible_hits": 1182,
+      "opaque_bvh_visible_fraction": 0.943336,
+      "alpha_aware_visible_fraction": 0.943336,
+      "alpha_recovery_gain": 0.0,
+      "alpha_transparent_pass_events": 0,
+      "alpha_leaf_occluded_rays": 0,
+      "solid_occluded_rays": 71,
+      "support_occluded_rays": 0,
+      "samples_used": 160,
+      "grid_dims": [
+        160,
+        90
+      ],
+      "insufficient_samples": false,
+      "warnings": [],
+      "occluders_detail": [
+        {
+          "part_id": "sign.post.L",
+          "source_uid": "cb9567245d92588db8402b330d205428",
+          "obj_name": "sign.post.L",
+          "lost_rays": 67,
+          "lost_fraction": 0.053472,
+          "classification": "solid_occluder",
+          "locked": false,
+          "can_auto_fix": true,
+          "transparent_pass_rays": 0,
+          "support_reason": ""
+        },
+        {
+          "part_id": "sign.post.R",
+          "source_uid": "f0d9350d4a825c79a04e407e4c6b510a",
+          "obj_name": "sign.post.R",
+          "lost_rays": 4,
+          "lost_fraction": 0.003192,
+          "classification": "solid_occluder",
+          "locked": false,
+          "can_auto_fix": true,
+          "transparent_pass_rays": 0,
+          "support_reason": ""
+        }
+      ],
+      "transparent_pass_detail": [],
+      "camera": {
+        "location": [
+          -2.22,
+          -1.78,
+          1.88
+        ],
+        "target": [
+          1.55,
+          1.05,
+          1.55
+        ],
+        "lens": 24.0,
+        "resolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    "after_move_walkway_pass": true,
+    "after_move_window_vista": {
+      "window_center": [
+        3.05,
+        -0.1,
+        2.1
+      ],
+      "window_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "total_rays": 96,
+      "vista_target_fraction": 0.5833,
+      "open_sky_fraction": 0.375,
+      "unobstructed_fraction": 0.9583,
+      "blocked_near_fraction": 0.0208,
+      "blocked_far_fraction": 0.0208,
+      "is_window_blocked": false,
+      "near_blockers": [
+        {
+          "part_id": "prop.dock.crate",
+          "rays": 2,
+          "fraction": 0.0208
+        }
+      ]
+    },
+    "after_replace_entry_visibility": {
+      "vista_name": "entry",
+      "subject_part_ids": [
+        "sign.wayfinding",
+        "sign.wayfinding.arrow",
+        "sign.wayfinding.border_B",
+        "sign.wayfinding.border_T",
+        "sign.wayfinding.cap",
+        "sign.wayfinding.emblem",
+        "sign.wayfinding.line1",
+        "sign.wayfinding.line2"
+      ],
+      "status": "visible",
+      "isolated_hits": 452,
+      "opaque_visible_hits": 452,
+      "alpha_aware_visible_hits": 452,
+      "opaque_bvh_visible_fraction": 1.0,
+      "alpha_aware_visible_fraction": 1.0,
+      "alpha_recovery_gain": 0.0,
+      "alpha_transparent_pass_events": 0,
+      "alpha_leaf_occluded_rays": 0,
+      "solid_occluded_rays": 0,
+      "support_occluded_rays": 0,
+      "samples_used": 180,
+      "grid_dims": [
+        180,
+        101
+      ],
+      "insufficient_samples": false,
+      "warnings": [],
+      "occluders_detail": [],
+      "transparent_pass_detail": [],
+      "camera": {
+        "location": [
+          0.0,
+          -6.1,
+          1.82
+        ],
+        "target": [
+          0.0,
+          1.55,
+          1.62
+        ],
+        "lens": 26.0,
+        "resolution": [
+          1280,
+          720
+        ]
+      }
+    },
+    "after_replace_walkway_pass": false,
+    "after_move_walkway_detail": {
+      "walkway_clear": true,
+      "camera_corridor_clear": true,
+      "human_envelope": {
+        "radius_m": 0.38,
+        "height_m": 1.8
+      },
+      "camera_envelope": {
+        "radius_m": 0.3,
+        "height_m": 1.65
+      },
+      "total_samples": 38,
+      "human_collision_count": 0,
+      "camera_collision_count": 0,
+      "conflicting_part_ids": [],
+      "human_collisions": [],
+      "camera_collisions": [],
+      "game_physics_verified": false
+    },
+    "after_move_repetition": {
+      "name_independent": true,
+      "voxel_grid": [
+        6,
+        6,
+        6
+      ],
+      "analyzed_object_count": 86,
+      "repeated_group_count": 18,
+      "repeated_groups": [
+        {
+          "group_size": 6,
+          "canonical_size_xyz": [
+            0.3335,
+            0.3335,
+            0.22
+          ],
+          "aspect_ratios": [
+            1.5158,
+            1.5158,
+            1.0
+          ],
+          "canonical_voxel_hash": "f29990c55736a5a7",
+          "group_min_voxel_iou": 0.972,
+          "min_pair_distance_m": 2.0402,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "col.shoe.BL",
+              "part_id": "col.shoe.BL",
+              "source_uid": "5046f4c6b4bb57de83b3e87e400b6bf0",
+              "center_world": [
+                -3.12,
+                2.35,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3335,
+                0.3335,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.5158,
+                1.5158,
+                1.0
+              ],
+              "canonical_voxel_hash": "f29990c55736a5a7",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shoe.BR",
+              "part_id": "col.shoe.BR",
+              "source_uid": "d3445b33646b5351ae827ab2fb9418e7",
+              "center_world": [
+                3.12,
+                2.35,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3335,
+                0.3335,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.5158,
+                1.5158,
+                1.0
+              ],
+              "canonical_voxel_hash": "f29990c55736a5a7",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shoe.DL",
+              "part_id": "col.shoe.DL",
+              "source_uid": "daea056aab9250b19408bb73d1ab1154",
+              "center_world": [
+                -1.08,
+                -2.38,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3139,
+                0.3139,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.4266,
+                1.4266,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shoe.DR",
+              "part_id": "col.shoe.DR",
+              "source_uid": "12f23473c11f52fdbd8af16309d859a6",
+              "center_world": [
+                1.08,
+                -2.38,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3139,
+                0.3139,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.4266,
+                1.4266,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shoe.FL",
+              "part_id": "col.shoe.FL",
+              "source_uid": "a199b71ad2035479a2896b15d71ac336",
+              "center_world": [
+                -3.12,
+                -2.35,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3335,
+                0.3335,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.5158,
+                1.5158,
+                1.0
+              ],
+              "canonical_voxel_hash": "f29990c55736a5a7",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shoe.FR",
+              "part_id": "col.shoe.FR",
+              "source_uid": "630dc6a42d255d45a79fa6ccf497abf8",
+              "center_world": [
+                3.12,
+                -2.35,
+                0.56
+              ],
+              "canonical_size_xyz": [
+                0.3335,
+                0.3335,
+                0.22
+              ],
+              "aspect_ratios": [
+                1.5158,
+                1.5158,
+                1.0
+              ],
+              "canonical_voxel_hash": "f29990c55736a5a7",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 4,
+          "canonical_size_xyz": [
+            0.1765,
+            0.1765,
+            1.76
+          ],
+          "aspect_ratios": [
+            0.1003,
+            0.1003,
+            1.0
+          ],
+          "canonical_voxel_hash": "ae6bb2f5d997e597",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 1.9,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "vista.far_pav.col.+1.+1",
+              "part_id": "vista.far_pav.col.+1.+1",
+              "source_uid": "5f3a02cb44d356a6b291865cab3a4001",
+              "center_world": [
+                15.15,
+                1.3,
+                1.72
+              ],
+              "canonical_size_xyz": [
+                0.1765,
+                0.1765,
+                1.76
+              ],
+              "aspect_ratios": [
+                0.1003,
+                0.1003,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "vista.far_pav.col.+1.-1",
+              "part_id": "vista.far_pav.col.+1.-1",
+              "source_uid": "be59139b5bc2540fa9a1882e354262ee",
+              "center_world": [
+                15.15,
+                -0.6,
+                1.72
+              ],
+              "canonical_size_xyz": [
+                0.1765,
+                0.1765,
+                1.76
+              ],
+              "aspect_ratios": [
+                0.1003,
+                0.1003,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "vista.far_pav.col.-1.+1",
+              "part_id": "vista.far_pav.col.-1.+1",
+              "source_uid": "12b7d04ad62d5470b9259ac84fd4e2c9",
+              "center_world": [
+                13.25,
+                1.3,
+                1.72
+              ],
+              "canonical_size_xyz": [
+                0.1765,
+                0.1765,
+                1.76
+              ],
+              "aspect_ratios": [
+                0.1003,
+                0.1003,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "vista.far_pav.col.-1.-1",
+              "part_id": "vista.far_pav.col.-1.-1",
+              "source_uid": "16c29edc300a5360a4c6aa80e0e6d030",
+              "center_world": [
+                13.25,
+                -0.6,
+                1.72
+              ],
+              "canonical_size_xyz": [
+                0.1765,
+                0.1765,
+                1.76
+              ],
+              "aspect_ratios": [
+                0.1003,
+                0.1003,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 4,
+          "canonical_size_xyz": [
+            0.1962,
+            0.1962,
+            1.1
+          ],
+          "aspect_ratios": [
+            0.1783,
+            0.1783,
+            1.0
+          ],
+          "canonical_voxel_hash": "ae6bb2f5d997e597",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 2.1,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "site.pier.pile.NE",
+              "part_id": "site.pier.pile.NE",
+              "source_uid": "2582091c475a585d9b55acde7c7fbc53",
+              "center_world": [
+                6.75,
+                0.95,
+                -0.2
+              ],
+              "canonical_size_xyz": [
+                0.1962,
+                0.1962,
+                1.1
+              ],
+              "aspect_ratios": [
+                0.1783,
+                0.1783,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "site.pier.pile.NW",
+              "part_id": "site.pier.pile.NW",
+              "source_uid": "d1d95a49cec85fde8ae37e16233879df",
+              "center_world": [
+                4.65,
+                0.95,
+                -0.2
+              ],
+              "canonical_size_xyz": [
+                0.1962,
+                0.1962,
+                1.1
+              ],
+              "aspect_ratios": [
+                0.1783,
+                0.1783,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "site.pier.pile.SE",
+              "part_id": "site.pier.pile.SE",
+              "source_uid": "0d34fc9b3f7d5529911d38493373f1f1",
+              "center_world": [
+                6.75,
+                -1.15,
+                -0.2
+              ],
+              "canonical_size_xyz": [
+                0.1962,
+                0.1962,
+                1.1
+              ],
+              "aspect_ratios": [
+                0.1783,
+                0.1783,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "site.pier.pile.SW",
+              "part_id": "site.pier.pile.SW",
+              "source_uid": "070751e25a34570e883ef9ea57a60d67",
+              "center_world": [
+                4.65,
+                -1.15,
+                -0.2
+              ],
+              "canonical_size_xyz": [
+                0.1962,
+                0.1962,
+                1.1
+              ],
+              "aspect_ratios": [
+                0.1783,
+                0.1783,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 4,
+          "canonical_size_xyz": [
+            0.2452,
+            0.2452,
+            2.94
+          ],
+          "aspect_ratios": [
+            0.0834,
+            0.0834,
+            1.0
+          ],
+          "canonical_voxel_hash": "e00097faf6c63231",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 4.7,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "col.shaft.BL",
+              "part_id": "col.shaft.BL",
+              "source_uid": "81535b66cf1c5efbab84121602bcfc93",
+              "center_world": [
+                -3.12,
+                2.35,
+                1.93
+              ],
+              "canonical_size_xyz": [
+                0.2452,
+                0.2452,
+                2.94
+              ],
+              "aspect_ratios": [
+                0.0834,
+                0.0834,
+                1.0
+              ],
+              "canonical_voxel_hash": "e00097faf6c63231",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shaft.BR",
+              "part_id": "col.shaft.BR",
+              "source_uid": "3524102f3d265ab08bf36e30b9e2901a",
+              "center_world": [
+                3.12,
+                2.35,
+                1.93
+              ],
+              "canonical_size_xyz": [
+                0.2452,
+                0.2452,
+                2.94
+              ],
+              "aspect_ratios": [
+                0.0834,
+                0.0834,
+                1.0
+              ],
+              "canonical_voxel_hash": "e00097faf6c63231",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shaft.FL",
+              "part_id": "col.shaft.FL",
+              "source_uid": "956f141286855010b6b3667b161bd755",
+              "center_world": [
+                -3.12,
+                -2.35,
+                1.93
+              ],
+              "canonical_size_xyz": [
+                0.2452,
+                0.2452,
+                2.94
+              ],
+              "aspect_ratios": [
+                0.0834,
+                0.0834,
+                1.0
+              ],
+              "canonical_voxel_hash": "e00097faf6c63231",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shaft.FR",
+              "part_id": "col.shaft.FR",
+              "source_uid": "ec226c1c03975200951af21b1bf975ab",
+              "center_world": [
+                3.12,
+                -2.35,
+                1.93
+              ],
+              "canonical_size_xyz": [
+                0.2452,
+                0.2452,
+                2.94
+              ],
+              "aspect_ratios": [
+                0.0834,
+                0.0834,
+                1.0
+              ],
+              "canonical_voxel_hash": "e00097faf6c63231",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 3,
+          "canonical_size_xyz": [
+            0.3394,
+            0.3394,
+            0.52
+          ],
+          "aspect_ratios": [
+            0.6527,
+            0.6527,
+            1.0
+          ],
+          "canonical_voxel_hash": "98efb541ea860f96",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 2.2,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "site.quay.post.0",
+              "part_id": "site.quay.post.0",
+              "source_uid": "7ac4e74043c35f78b2609ab845f19d7e",
+              "center_world": [
+                4.22,
+                -4.5,
+                0.34
+              ],
+              "canonical_size_xyz": [
+                0.3394,
+                0.3394,
+                0.52
+              ],
+              "aspect_ratios": [
+                0.6527,
+                0.6527,
+                1.0
+              ],
+              "canonical_voxel_hash": "98efb541ea860f96",
+              "in_frame": false
+            },
+            {
+              "obj_name": "site.quay.post.2",
+              "part_id": "site.quay.post.2",
+              "source_uid": "ea2026c38d2158c3b21f3b802b397bfc",
+              "center_world": [
+                4.22,
+                2.3,
+                0.34
+              ],
+              "canonical_size_xyz": [
+                0.3394,
+                0.3394,
+                0.52
+              ],
+              "aspect_ratios": [
+                0.6527,
+                0.6527,
+                1.0
+              ],
+              "canonical_voxel_hash": "98efb541ea860f96",
+              "in_frame": false
+            },
+            {
+              "obj_name": "site.quay.post.3",
+              "part_id": "site.quay.post.3",
+              "source_uid": "cad52ebe4656501da910785ecc154b0b",
+              "center_world": [
+                4.22,
+                4.5,
+                0.34
+              ],
+              "canonical_size_xyz": [
+                0.3394,
+                0.3394,
+                0.52
+              ],
+              "aspect_ratios": [
+                0.6527,
+                0.6527,
+                1.0
+              ],
+              "canonical_voxel_hash": "98efb541ea860f96",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            1.34,
+            0.0405,
+            0.09
+          ],
+          "aspect_ratios": [
+            14.8891,
+            0.4505,
+            33.0534
+          ],
+          "canonical_voxel_hash": "d38b9dcfc848ec7a",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 0.96,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "sign.wayfinding.border_B",
+              "part_id": "sign.wayfinding.border_B",
+              "source_uid": "72e96a6c02b0597d95d542a2016c1ca1",
+              "center_world": [
+                0.0,
+                1.565,
+                1.21
+              ],
+              "canonical_size_xyz": [
+                1.34,
+                0.0405,
+                0.09
+              ],
+              "aspect_ratios": [
+                14.8891,
+                0.4505,
+                33.0534
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            },
+            {
+              "obj_name": "sign.wayfinding.border_T",
+              "part_id": "sign.wayfinding.border_T",
+              "source_uid": "9db8f69844da5f37b7a70ae119fb86ae",
+              "center_world": [
+                0.0,
+                1.565,
+                2.17
+              ],
+              "canonical_size_xyz": [
+                1.34,
+                0.0405,
+                0.09
+              ],
+              "aspect_ratios": [
+                14.889,
+                0.4505,
+                33.0534
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.1556,
+            0.1556,
+            1.48
+          ],
+          "aspect_ratios": [
+            0.1051,
+            0.1051,
+            1.0
+          ],
+          "canonical_voxel_hash": "01aac8c68f8e4ad4",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 1.36,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "sign.post.L",
+              "part_id": "sign.post.L",
+              "source_uid": "cb9567245d92588db8402b330d205428",
+              "center_world": [
+                -0.68,
+                1.62,
+                1.57
+              ],
+              "canonical_size_xyz": [
+                0.1556,
+                0.1556,
+                1.48
+              ],
+              "aspect_ratios": [
+                0.1051,
+                0.1051,
+                1.0
+              ],
+              "canonical_voxel_hash": "01aac8c68f8e4ad4",
+              "in_frame": false
+            },
+            {
+              "obj_name": "sign.post.R",
+              "part_id": "sign.post.R",
+              "source_uid": "f0d9350d4a825c79a04e407e4c6b510a",
+              "center_world": [
+                0.68,
+                1.62,
+                1.57
+              ],
+              "canonical_size_xyz": [
+                0.1556,
+                0.1556,
+                1.48
+              ],
+              "aspect_ratios": [
+                0.1051,
+                0.1051,
+                1.0
+              ],
+              "canonical_voxel_hash": "01aac8c68f8e4ad4",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.066,
+            0.0494,
+            1.54
+          ],
+          "aspect_ratios": [
+            0.0429,
+            0.0321,
+            1.3364
+          ],
+          "canonical_voxel_hash": "d38b9dcfc848ec7a",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 1.36,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "window.vista.mullion.N",
+              "part_id": "window.vista.mullion.N",
+              "source_uid": "58f28d0ca4ce5121b2d74b14431a2b2e",
+              "center_world": [
+                2.98,
+                0.58,
+                2.1
+              ],
+              "canonical_size_xyz": [
+                0.066,
+                0.0494,
+                1.54
+              ],
+              "aspect_ratios": [
+                0.0429,
+                0.0321,
+                1.3364
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            },
+            {
+              "obj_name": "window.vista.mullion.S",
+              "part_id": "window.vista.mullion.S",
+              "source_uid": "ca246058e8ba50e7995a7ade002203d4",
+              "center_world": [
+                2.98,
+                -0.78,
+                2.1
+              ],
+              "canonical_size_xyz": [
+                0.066,
+                0.0494,
+                1.54
+              ],
+              "aspect_ratios": [
+                0.0429,
+                0.0321,
+                1.3364
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            7.109,
+            2.1703,
+            1.2224
+          ],
+          "aspect_ratios": [
+            5.8157,
+            1.7755,
+            3.2756
+          ],
+          "canonical_voxel_hash": "5b369ad650996816",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 1.96,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.upper.N",
+              "part_id": "roof.liyue.upper.N",
+              "source_uid": "b9b503f5eafe5d548b6ecb7e25367792",
+              "center_world": [
+                0.0,
+                0.98,
+                4.62
+              ],
+              "canonical_size_xyz": [
+                7.109,
+                2.1703,
+                1.2224
+              ],
+              "aspect_ratios": [
+                5.8157,
+                1.7755,
+                3.2756
+              ],
+              "canonical_voxel_hash": "5b369ad650996816",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.upper.S",
+              "part_id": "roof.liyue.upper.S",
+              "source_uid": "54158fbb5ccb5f89bc986372da8a3b8a",
+              "center_world": [
+                0.0,
+                -0.98,
+                4.62
+              ],
+              "canonical_size_xyz": [
+                7.109,
+                2.1703,
+                1.2224
+              ],
+              "aspect_ratios": [
+                5.8157,
+                1.7755,
+                3.2756
+              ],
+              "canonical_voxel_hash": "5b369ad650996816",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.2354,
+            0.2354,
+            2.48
+          ],
+          "aspect_ratios": [
+            0.0949,
+            0.0949,
+            1.0
+          ],
+          "canonical_voxel_hash": "ae6bb2f5d997e597",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 2.16,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "col.shaft.DL",
+              "part_id": "col.shaft.DL",
+              "source_uid": "5c517a39737d5b1a8cb61a4e673e7ed1",
+              "center_world": [
+                -1.08,
+                -2.38,
+                1.77
+              ],
+              "canonical_size_xyz": [
+                0.2354,
+                0.2354,
+                2.48
+              ],
+              "aspect_ratios": [
+                0.0949,
+                0.0949,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            },
+            {
+              "obj_name": "col.shaft.DR",
+              "part_id": "col.shaft.DR",
+              "source_uid": "aa2b43ea00a351aeb9e51896fba4a0e8",
+              "center_world": [
+                1.08,
+                -2.38,
+                1.77
+              ],
+              "canonical_size_xyz": [
+                0.2354,
+                0.2354,
+                2.48
+              ],
+              "aspect_ratios": [
+                0.0949,
+                0.0949,
+                1.0
+              ],
+              "canonical_voxel_hash": "ae6bb2f5d997e597",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.2805,
+            0.1015,
+            1.58
+          ],
+          "aspect_ratios": [
+            0.1776,
+            0.0643,
+            2.7627
+          ],
+          "canonical_voxel_hash": "d38b9dcfc848ec7a",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 2.2,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "window.vista.jamb.N",
+              "part_id": "window.vista.jamb.N",
+              "source_uid": "7766bfc163ee5e98a175b469f635ade5",
+              "center_world": [
+                3.02,
+                1.0,
+                2.1
+              ],
+              "canonical_size_xyz": [
+                0.2805,
+                0.1015,
+                1.58
+              ],
+              "aspect_ratios": [
+                0.1776,
+                0.0643,
+                2.7627
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            },
+            {
+              "obj_name": "window.vista.jamb.S",
+              "part_id": "window.vista.jamb.S",
+              "source_uid": "83cd2ddf39455aeeadd5c1b79bacf486",
+              "center_world": [
+                3.02,
+                -1.2,
+                2.1
+              ],
+              "canonical_size_xyz": [
+                0.2805,
+                0.1015,
+                1.58
+              ],
+              "aspect_ratios": [
+                0.1776,
+                0.0643,
+                2.7627
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.2716,
+            0.2715,
+            1.0521
+          ],
+          "aspect_ratios": [
+            0.2582,
+            0.258,
+            1.0006
+          ],
+          "canonical_voxel_hash": "ea42d7dea50a8596",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 2.9571,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "lamp.beam.L · 20002641",
+              "part_id": "lamp.beam.L",
+              "source_uid": "a9c127dcd3ea4548b37306c3d45becd0",
+              "center_world": [
+                -1.4808,
+                -0.344,
+                2.736
+              ],
+              "canonical_size_xyz": [
+                0.2716,
+                0.2715,
+                1.0521
+              ],
+              "aspect_ratios": [
+                0.2582,
+                0.258,
+                1.0006
+              ],
+              "canonical_voxel_hash": "ea42d7dea50a8596",
+              "in_frame": false
+            },
+            {
+              "obj_name": "lamp.beam.R · 20002641",
+              "part_id": "lamp.beam.R",
+              "source_uid": "ce17d5f1c813420c833655e3491680d1",
+              "center_world": [
+                1.4763,
+                -0.3452,
+                2.736
+              ],
+              "canonical_size_xyz": [
+                0.2716,
+                0.2715,
+                1.0521
+              ],
+              "aspect_ratios": [
+                0.2582,
+                0.258,
+                1.0006
+              ],
+              "canonical_voxel_hash": "ea42d7dea50a8596",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            8.2609,
+            2.5371,
+            0.8759
+          ],
+          "aspect_ratios": [
+            9.4313,
+            2.8966,
+            3.256
+          ],
+          "canonical_voxel_hash": "fbcafb7461376d3b",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 4.3,
+          "crowded_adjacent": true,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.lower.N",
+              "part_id": "roof.liyue.lower.N",
+              "source_uid": "3b2321f4594e57b285724d70b9944f68",
+              "center_world": [
+                0.0,
+                2.15,
+                3.84
+              ],
+              "canonical_size_xyz": [
+                8.2609,
+                2.5371,
+                0.8759
+              ],
+              "aspect_ratios": [
+                9.4313,
+                2.8966,
+                3.256
+              ],
+              "canonical_voxel_hash": "fbcafb7461376d3b",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.lower.S",
+              "part_id": "roof.liyue.lower.S",
+              "source_uid": "44484fc7009958a0841d74f7495c1cc8",
+              "center_world": [
+                0.0,
+                -2.15,
+                3.84
+              ],
+              "canonical_size_xyz": [
+                8.2609,
+                2.5371,
+                0.8759
+              ],
+              "aspect_ratios": [
+                9.4313,
+                2.8966,
+                3.256
+              ],
+              "canonical_voxel_hash": "fbcafb7461376d3b",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            4.9,
+            0.28,
+            1.62
+          ],
+          "aspect_ratios": [
+            3.0247,
+            0.1728,
+            17.5
+          ],
+          "canonical_voxel_hash": "af515ba0d4f5ddd3",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 6.24,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.gable.L",
+              "part_id": "roof.liyue.gable.L",
+              "source_uid": "5f077dbb83ae5a629a6bdc2c6dd6e50d",
+              "center_world": [
+                -3.12,
+                0.0,
+                4.02
+              ],
+              "canonical_size_xyz": [
+                4.9,
+                0.28,
+                1.62
+              ],
+              "aspect_ratios": [
+                3.0247,
+                0.1728,
+                17.5
+              ],
+              "canonical_voxel_hash": "af515ba0d4f5ddd3",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.gable.R",
+              "part_id": "roof.liyue.gable.R",
+              "source_uid": "b1eb1de3ffa65173bf7f56973f002a93",
+              "center_world": [
+                3.12,
+                0.0,
+                4.02
+              ],
+              "canonical_size_xyz": [
+                4.9,
+                0.28,
+                1.62
+              ],
+              "aspect_ratios": [
+                3.0247,
+                0.1728,
+                17.5
+              ],
+              "canonical_voxel_hash": "af515ba0d4f5ddd3",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            8.2,
+            0.1216,
+            0.13
+          ],
+          "aspect_ratios": [
+            63.077,
+            0.9356,
+            67.4223
+          ],
+          "canonical_voxel_hash": "d38b9dcfc848ec7a",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 6.6,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.fascia.N",
+              "part_id": "roof.liyue.fascia.N",
+              "source_uid": "8e18ad3139a65246a80a222738230d02",
+              "center_world": [
+                0.0,
+                3.3,
+                3.44
+              ],
+              "canonical_size_xyz": [
+                8.2,
+                0.1216,
+                0.13
+              ],
+              "aspect_ratios": [
+                63.077,
+                0.9356,
+                67.4223
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.fascia.S",
+              "part_id": "roof.liyue.fascia.S",
+              "source_uid": "af3e0c35da8752d6bc3dcb9f25849a0b",
+              "center_world": [
+                0.0,
+                -3.3,
+                3.44
+              ],
+              "canonical_size_xyz": [
+                8.2,
+                0.1216,
+                0.13
+              ],
+              "aspect_ratios": [
+                63.077,
+                0.9356,
+                67.4223
+              ],
+              "canonical_voxel_hash": "d38b9dcfc848ec7a",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.3878,
+            0.3337,
+            0.4656
+          ],
+          "aspect_ratios": [
+            0.8329,
+            0.7168,
+            1.162
+          ],
+          "canonical_voxel_hash": "58998fd501a079b6",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 7.44,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.finial.L",
+              "part_id": "roof.liyue.finial.L",
+              "source_uid": "f6da63748a0a5464a232c89174b31adf",
+              "center_world": [
+                -3.72,
+                0.0,
+                5.38
+              ],
+              "canonical_size_xyz": [
+                0.3878,
+                0.3337,
+                0.4656
+              ],
+              "aspect_ratios": [
+                0.8329,
+                0.7168,
+                1.162
+              ],
+              "canonical_voxel_hash": "58998fd501a079b6",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.finial.R",
+              "part_id": "roof.liyue.finial.R",
+              "source_uid": "5fb20f9b962457618f1c064053bb8d97",
+              "center_world": [
+                3.72,
+                0.0,
+                5.38
+              ],
+              "canonical_size_xyz": [
+                0.3878,
+                0.3337,
+                0.4656
+              ],
+              "aspect_ratios": [
+                0.8329,
+                0.7168,
+                1.162
+              ],
+              "canonical_voxel_hash": "58998fd501a079b6",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.9528,
+            0.8543,
+            0.5217
+          ],
+          "aspect_ratios": [
+            1.8264,
+            1.6376,
+            1.1153
+          ],
+          "canonical_voxel_hash": "a7949c813d1f2fb7",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 10.8651,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.feiyan.LN",
+              "part_id": "roof.liyue.feiyan.LN",
+              "source_uid": "e0c7da15a8115c7aac6237a5d1562d49",
+              "center_world": [
+                -4.3,
+                3.32,
+                3.58
+              ],
+              "canonical_size_xyz": [
+                0.9528,
+                0.8543,
+                0.5217
+              ],
+              "aspect_ratios": [
+                1.8264,
+                1.6376,
+                1.1153
+              ],
+              "canonical_voxel_hash": "a7949c813d1f2fb7",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.feiyan.RS",
+              "part_id": "roof.liyue.feiyan.RS",
+              "source_uid": "985b728e34385513a8697ffe21f29246",
+              "center_world": [
+                4.3,
+                -3.32,
+                3.58
+              ],
+              "canonical_size_xyz": [
+                0.9528,
+                0.8543,
+                0.5217
+              ],
+              "aspect_ratios": [
+                1.8264,
+                1.6376,
+                1.1153
+              ],
+              "canonical_voxel_hash": "a7949c813d1f2fb7",
+              "in_frame": false
+            }
+          ]
+        },
+        {
+          "group_size": 2,
+          "canonical_size_xyz": [
+            0.9814,
+            0.8928,
+            0.5217
+          ],
+          "aspect_ratios": [
+            1.8813,
+            1.7115,
+            1.0992
+          ],
+          "canonical_voxel_hash": "9758d7b2df00355d",
+          "group_min_voxel_iou": 1.0,
+          "min_pair_distance_m": 10.8651,
+          "crowded_adjacent": false,
+          "co_visible_in_frame": false,
+          "in_frame_count": 0,
+          "members": [
+            {
+              "obj_name": "roof.liyue.feiyan.LS",
+              "part_id": "roof.liyue.feiyan.LS",
+              "source_uid": "3687ad8aa5575b24b6853236ce46200a",
+              "center_world": [
+                -4.3,
+                -3.32,
+                3.58
+              ],
+              "canonical_size_xyz": [
+                0.9814,
+                0.8928,
+                0.5217
+              ],
+              "aspect_ratios": [
+                1.8813,
+                1.7115,
+                1.0992
+              ],
+              "canonical_voxel_hash": "9758d7b2df00355d",
+              "in_frame": false
+            },
+            {
+              "obj_name": "roof.liyue.feiyan.RN",
+              "part_id": "roof.liyue.feiyan.RN",
+              "source_uid": "88ed5f7e04855c9ba76b628b1e6a8fcf",
+              "center_world": [
+                4.3,
+                3.32,
+                3.58
+              ],
+              "canonical_size_xyz": [
+                0.9814,
+                0.8928,
+                0.5217
+              ],
+              "aspect_ratios": [
+                1.8813,
+                1.7115,
+                1.0992
+              ],
+              "canonical_voxel_hash": "9758d7b2df00355d",
+              "in_frame": false
+            }
+          ]
+        }
+      ]
+    },
+    "sheets": {
+      "relocate": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05a_occlusion_relocate.png",
+      "replace": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05b_occlusion_replace.png",
+      "side_recheck": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05c_side_view_recheck.png"
+    },
+    "compare_meta": {
+      "relocate": {
+        "vista": "entry",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05a_occlusion_relocate.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          360,
+          150,
+          560,
+          390
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.068584,
+          "roi_changed_pixel_fraction": 0.283997,
+          "mean_rgb_diff": 0.015626,
+          "rms_rgb_diff": 0.067495,
+          "mean_luminance_a": 0.710603,
+          "mean_luminance_b": 0.712167,
+          "mean_luminance_delta": 0.001564,
+          "mean_abs_luminance_diff": 0.015466
+        },
+        "before_sha256": "c8d8069499ea4519fb99f7f64c12fe747f5e0a931d4938c8a5bb05354fb79b65",
+        "after_sha256": "9c0c6a81929c04c292abf8c369b1ce90cc8566dbd679210a7b046ac8025983c7"
+      },
+      "replace": {
+        "vista": "entry",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05b_occlusion_replace.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          360,
+          150,
+          560,
+          390
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.063502,
+          "roi_changed_pixel_fraction": 0.245595,
+          "mean_rgb_diff": 0.013685,
+          "rms_rgb_diff": 0.062513,
+          "mean_luminance_a": 0.710603,
+          "mean_luminance_b": 0.711553,
+          "mean_luminance_delta": 0.00095,
+          "mean_abs_luminance_diff": 0.013739
+        },
+        "before_sha256": "c8d8069499ea4519fb99f7f64c12fe747f5e0a931d4938c8a5bb05354fb79b65",
+        "after_sha256": "25ba38c9b9758aecef0e6c18bbf43b757fdbf4e154d97314e1931c0cea9c9a9e"
+      },
+      "side": {
+        "vista": "interior_side",
+        "sheet": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\sheets\\compare_05c_side_view_recheck.png",
+        "lighting_study": false,
+        "identical_files": false,
+        "crop": [
+          384,
+          216,
+          512,
+          288
+        ],
+        "font_used": "C:\\Windows\\Fonts\\msyh.ttc",
+        "diff_stats": {
+          "changed_pixel_fraction": 0.14371,
+          "roi_changed_pixel_fraction": 0.338454,
+          "mean_rgb_diff": 0.036015,
+          "rms_rgb_diff": 0.103384,
+          "mean_luminance_a": 0.562502,
+          "mean_luminance_b": 0.568977,
+          "mean_luminance_delta": 0.006475,
+          "mean_abs_luminance_diff": 0.035813
+        },
+        "before_sha256": "55de0d4b4902e449715bc98f76e048f47d56ebfc82955c5eb74e71390f6c800c",
+        "after_sha256": "d3dde72051975c8d538946e86c58e997192977a064dbfc82b5051b04051d37a7"
+      }
+    }
+  },
+  "canopy_check": {
+    "pierce_eave_case": {
+      "has_clipping": true,
+      "overlap_triangle_pairs": 4,
+      "clipping_bbox_min": [
+        3.8895,
+        -3.1437,
+        3.2174
+      ],
+      "clipping_bbox_max": [
+        4.1089,
+        -3.0121,
+        3.2547
+      ],
+      "clipping_center": [
+        3.9867,
+        -3.0561,
+        3.2291
+      ],
+      "conflicting_pairs": [
+        {
+          "eave_part_id": "roof.liyue.feiyan.RS",
+          "canopy_part_id": "vista.maple.tree",
+          "triangle_pairs": 4
+        }
+      ]
+    },
+    "clear_case": {
+      "has_clipping": false,
+      "overlap_triangle_pairs": 0,
+      "clipping_bbox_min": null,
+      "clipping_bbox_max": null,
+      "clipping_center": null,
+      "conflicting_pairs": []
+    }
+  },
+  "locked_vistas": {
+    "entry": {
+      "name": "entry",
+      "label": "入口主视角（直对指引牌）",
+      "location": [
+        0.0,
+        -6.1,
+        1.82
+      ],
+      "target": [
+        0.0,
+        1.55,
+        1.62
+      ],
+      "lens": 26.0
+    },
+    "exterior_3q": {
+      "name": "exterior_3q",
+      "label": "室外临水三四视角（轮廓与屋顶）",
+      "location": [
+        8.6,
+        -8.2,
+        4.15
+      ],
+      "target": [
+        0.35,
+        0.25,
+        2.05
+      ],
+      "lens": 30.0
+    },
+    "interior_side": {
+      "name": "interior_side",
+      "label": "室内斜侧视角（座椅、指引牌、展示架与梁灯）",
+      "location": [
+        -2.22,
+        -1.78,
+        1.88
+      ],
+      "target": [
+        1.55,
+        1.05,
+        1.55
+      ],
+      "lens": 24.0
+    },
+    "window_vista": {
+      "name": "window_vista",
+      "label": "窗景视角（由室内望向水岸竹枫与远亭）",
+      "location": [
+        -1.55,
+        0.05,
+        1.68
+      ],
+      "target": [
+        6.5,
+        0.15,
+        1.52
+      ],
+      "lens": 28.0
+    },
+    "cutaway_plan": {
+      "name": "cutaway_plan",
+      "label": "剖顶俯视（验证室内通路与座椅空间）",
+      "location": [
+        5.6,
+        -6.3,
+        8.1
+      ],
+      "target": [
+        0.0,
+        0.15,
+        1.15
+      ],
+      "lens": 30.0,
+      "hide_collections": [
+        "03_屋顶与檐口"
+      ]
+    }
+  },
+  "flagship": {
+    "project_id": "ag.waterside_waiting_hall.v1",
+    "instance_id": "hall_liyue_eave_blocked",
+    "lineage_id": "4148ef71228f4f3faef3bbb4ce142b2d",
+    "revision": 15,
+    "sample_path": "E:\\AI\\项目\\创意\\3D 工具\\草稿\\能力吸收\\反重力\\工作副本\\outputs\\waiting_hall_suite\\blends\\waiting_hall_fixed_move.blend",
+    "blend_sha256": "450c3efc7008eee79c31bc6550735aa0c4b7c710d53612ddcab84d889005de73",
+    "reproduce_entry": "python scripts/run_waiting_hall_suite.py --phase all --data-dir data --out-dir outputs/waiting_hall_suite"
+  },
+  "linked_bundle": {
+    "valid": true,
+    "errors": [],
+    "project_id": "ag.waterside_waiting_hall.v1",
+    "instance_id": "hall_liyue_eave_blocked",
+    "lineage_id": "4148ef71228f4f3faef3bbb4ce142b2d",
+    "revision": 15,
+    "blend_sha256": "450c3efc7008eee79c31bc6550735aa0c4b7c710d53612ddcab84d889005de73",
+    "assets_count": 20,
+    "placements_count": 13,
+    "visual_linked_occluder_refs": 1
+  }
+}
